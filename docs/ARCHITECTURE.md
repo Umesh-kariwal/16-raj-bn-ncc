@@ -1,35 +1,32 @@
-# 16 Raj BN NCC — Architecture & System Design Document
+# 16 Raj BN NCC — Architecture & System Design Document (Phase 3 Backend Integrated)
 
-## 1. Overview
-The **16 Raj BN NCC Digital Management System** is designed to provide a highly reliable, zero-cost, installable institutional management application and website.
-
-## 2. Target Technical Stack (₹0/Month Infrastructure)
-- **Frontend Framework**: React 18 with TypeScript 5 & Vite 6
-- **Styling**: Tailwind CSS (Restrained military-inspired color scheme: Deep Navy `#0f172a`, Crimson Red `#991b1b`, Sky Blue `#0284c7`, Gold `#d97706`)
-- **PWA System**: Service Worker with Network-First/Cache-First strategy + Web App Manifest
-- **Data Persistence**:
-  - Local Adapter: IndexedDB & LocalStorage for offline capability and fallback
-  - Remote DB: Neon Serverless PostgreSQL (Free Tier 0.5GiB storage)
-- **Media Delivery**: Cloudinary Free Tier (25GB Bandwidth, 25K Transformations)
-- **Deployment**: Netlify Free Tier (100GB Bandwidth, Serverless Functions)
-
-## 3. Data Flow Architecture
+## 1. System Architecture
+The application targets a zero-cost infrastructure footprint built around Netlify Serverless Functions and Neon PostgreSQL Serverless DB.
 
 ```
-[ Cadet / Instructor Smartphone ]
-              │
-              ├──(PWA Offline Cache)───> [ IndexedDB Local Store ]
-              │                                      │ (Sync when online)
-              └──(API Request)─────────> [ Netlify Serverless Functions ]
-                                                     │
-                                       ┌─────────────┴─────────────┐
-                                       ▼                           ▼
-                           [ Neon PostgreSQL DB ]       [ Cloudinary Media CDN ]
++-----------------------------------------------------------------+
+|               CLIENT LAYER (React 18 + Vite PWA)               |
+| Fast Mobile Roll Call | QR Attendance | Genuine XLSX | CSS A4 Print |
++-----------------------------------------------------------------+
+                                │
+                       (HTTPS API Calls)
+                                ▼
++-----------------------------------------------------------------+
+|             NETLIFY SERVERLESS BACKEND FUNCTIONS                |
+|  /.netlify/functions/auth-login   /.netlify/functions/classes     |
+|  /.netlify/functions/attendance   /.netlify/functions/cadets     |
+|  /.netlify/functions/qr-verify    /.netlify/functions/reports    |
++-----------------------------------------------------------------+
+                                │
+                 (Server-Side Connection Pool)
+                                ▼
++-----------------------------------------------------------------+
+|                   NEON POSTGRESQL DATABASE                      |
+| PostgreSQL 15 Serverless Pool with Relational DDL & Audit Logs  |
++-----------------------------------------------------------------+
 ```
 
-## 4. Key Architectural Subsystems
-1. **Public Presentation Engine**: Renders institutional history, college NCC unit info, camp achievements, announcements, and official song player.
-2. **Attendance Subsystem**: Fast mobile UI, temporary QR session generation, offline local queue, immutable edit audit log, and multi-format exports (A4 CSS Print, genuine `.xlsx`).
-3. **Promotion Engine**: Promotes cadets across academic sessions (1st -> 2nd -> 3rd Year) while maintaining historical enrollment records intact.
-4. **Media Engine**: Serves transformed thumbnails and responsive photos via Cloudinary without exposing API secrets to public clients.
-5. **Security & Audit Subsystem**: Client & server-side RBAC token verification, mandatory justification logging for attendance edits.
+## 2. Server-Side Security Isolation
+- **Environment Isolation**: `DATABASE_URL`, `JWT_SECRET`, `CLOUDINARY_API_SECRET` exist ONLY on Netlify Server Environment variables. They are NEVER imported into client Vite code or prefixed with `VITE_`.
+- **JWT Authentication**: Password hashes are salted and verified with `bcryptjs`. Session tokens are signed using server-side `JWT_SECRET`.
+- **Server Authorization (RBAC)**: Netlify serverless functions enforce minimum role permissions (`ADMIN`, `INSTRUCTOR`, `CADET`) on all mutation operations.
