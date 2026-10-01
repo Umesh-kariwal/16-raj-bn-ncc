@@ -20,8 +20,11 @@ export const handler: Handler = async (event) => {
 
     const { classId, qrSessionCode } = body;
 
-    // Verify session existence in database
-    const classRows = await queryDb('SELECT * FROM classes WHERE id = $1 LIMIT 1', [classId]);
+    // Verify session existence in database (Explicit columns)
+    const classRows = await queryDb(
+      'SELECT id, topic, year_level, qr_session_code, qr_expires_at FROM classes WHERE id = $1 LIMIT 1', 
+      [classId]
+    );
     if (classRows.length === 0) {
       return errorResponse('Invalid or non-existent class session.', 404);
     }
@@ -38,8 +41,11 @@ export const handler: Handler = async (event) => {
       return errorResponse('QR attendance session code has expired. Ask instructor for a new code.', 410);
     }
 
-    // Verify Cadet Year Level match
-    const cadetRows = await queryDb('SELECT * FROM cadets WHERE id = $1 LIMIT 1', [authUser.cadetId]);
+    // Verify Cadet Year Level match (Explicit columns)
+    const cadetRows = await queryDb(
+      'SELECT id, full_name, current_year_level FROM cadets WHERE id = $1 LIMIT 1', 
+      [authUser.cadetId]
+    );
     if (cadetRows.length === 0) {
       return errorResponse('Cadet profile not found.', 404);
     }
@@ -49,9 +55,9 @@ export const handler: Handler = async (event) => {
       return errorResponse(`Cadet year (${cadet.current_year_level}) does not match class year level (${cls.year_level}).`, 403);
     }
 
-    // Duplicate Prevention (Requirement 19)
+    // Duplicate Prevention
     const existingAttendance = await queryDb(
-      'SELECT * FROM attendance_records WHERE class_id = $1 AND cadet_id = $2 LIMIT 1',
+      'SELECT id, status FROM attendance_records WHERE class_id = $1 AND cadet_id = $2 LIMIT 1',
       [classId, cadet.id]
     );
 

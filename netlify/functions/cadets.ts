@@ -14,24 +14,58 @@ export const handler: Handler = async (event) => {
     if (event.httpMethod === 'GET') {
       const yearLevel = event.queryStringParameters?.yearLevel;
       const search = event.queryStringParameters?.search;
+      const pageStr = event.queryStringParameters?.page;
+      const limitStr = event.queryStringParameters?.limit;
 
-      let sql = 'SELECT * FROM cadets WHERE 1=1';
+      // Pagination bounds: default 25, max 100
+      const page = Math.max(1, parseInt(pageStr || '1', 10) || 1);
+      const limit = Math.min(100, Math.max(1, parseInt(limitStr || '25', 10) || 25));
+      const offset = (page - 1) * limit;
+
+      // RBAC: Privileged users (INSTRUCTOR/ADMIN) get contact & blood group; public gets redacted public directory fields only
+      const isPrivileged = authUser && (authUser.role === 'INSTRUCTOR' || authUser.role === 'ADMIN');
+      
+      const selectColumns = isPrivileged
+        ? 'id, full_name, regimental_no, rank, company, blood_group, joining_year, current_year_level, status, contact_no, email, created_at, updated_at'
+        : 'id, full_name, regimental_no, rank, company, current_year_level, joining_year, status';
+
+      let whereClause = ' WHERE 1=1';
       const params: any[] = [];
 
       if (yearLevel && yearLevel !== 'ALL') {
         params.push(yearLevel);
-        sql += ` AND current_year_level = $${params.length}`;
+        whereClause += ` AND current_year_level = $${params.length}`;
       }
 
       if (search) {
-        params.push(`%${search}%`);
-        sql += ` AND (full_name ILIKE $${params.length} OR regimental_no ILIKE $${params.length})`;
+        params.push(`%${search.trim()}%`);
+        whereClause += ` AND (full_name ILIKE $${params.length} OR regimental_no ILIKE $${params.length})`;
       }
 
-      sql += ' ORDER BY current_year_level ASC, full_name ASC';
+      // 1. Count query for total matching records
+      const countSql = `SELECT COUNT(*)::int as total FROM cadets${whereClause}`;
+      const countRes = await queryDb(countSql, params);
+      const total = countRes[0]?.total || 0;
 
-      const rows = await queryDb(sql, params);
-      return successResponse(rows);
+      // 2. Paginated data query
+      const dataSql = `
+        SELECT ${selectColumns} 
+        FROM cadets${whereClause}
+        ORDER BY current_year_level ASC, full_name ASC
+        LIMIT $${params.length + 1} OFFSET $${params.length + 2}
+      `;
+      const queryParams = [...params, limit, offset];
+      const rows = await queryDb(dataSql, queryParams);
+
+      return successResponse({
+        cadets: rows,
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages: Math.ceil(total / limit) || 1
+        }
+      });
     }
 
     // POST /api/cadets (Admin only)
@@ -44,7 +78,7 @@ export const handler: Handler = async (event) => {
       const sql = `
         INSERT INTO cadets (full_name, regimental_no, rank, company, blood_group, joining_year, current_year_level, status, contact_no, email)
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-        RETURNING *
+        RETURNING id, full_name, regimental_no, rank, company, blood_group, joining_year, current_year_level, status, contact_no, email
       `;
       const params = [
         body.fullName,

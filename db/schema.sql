@@ -15,8 +15,8 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE TABLE IF NOT EXISTS school_unit_config (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     unit_name VARCHAR(100) NOT NULL DEFAULT '16 Raj BN NCC',
-    college_name VARCHAR(255) NOT NULL DEFAULT 'Government Engineering College, Barmer',
-    ano_name VARCHAR(150) DEFAULT 'Capt. Institutional ANO',
+    college_name VARCHAR(255) NOT NULL DEFAULT 'Government Engineering College, Barmer [Configurable]',
+    ano_name VARCHAR(150) DEFAULT 'Capt. Institutional ANO [Configurable]',
     logo_url TEXT,
     motto VARCHAR(150) DEFAULT 'Unity and Discipline (एकता और अनुशासन)',
     contact_email VARCHAR(150) DEFAULT 'gecbarmer.ncc@gmail.com',
@@ -39,7 +39,17 @@ CREATE TABLE IF NOT EXISTS academic_sessions (
 );
 
 -- -----------------------------------------------------------------------------
--- 3. CADETS MASTER RECORD
+-- 3. ROLES LOOKUP TABLE
+-- -----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS roles (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    name VARCHAR(30) NOT NULL UNIQUE, -- 'PUBLIC', 'CADET', 'INSTRUCTOR', 'ADMIN'
+    description TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- -----------------------------------------------------------------------------
+-- 4. CADETS MASTER RECORD
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS cadets (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -58,11 +68,11 @@ CREATE TABLE IF NOT EXISTS cadets (
     updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX idx_cadets_year ON cadets(current_year_level);
-CREATE INDEX idx_cadets_status ON cadets(status);
+CREATE INDEX IF NOT EXISTS idx_cadets_year ON cadets(current_year_level);
+CREATE INDEX IF NOT EXISTS idx_cadets_status ON cadets(status);
 
 -- -----------------------------------------------------------------------------
--- 4. CADET HISTORICAL ENROLLMENTS
+-- 5. CADET HISTORICAL ENROLLMENTS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS cadet_enrollments (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -75,7 +85,7 @@ CREATE TABLE IF NOT EXISTS cadet_enrollments (
 );
 
 -- -----------------------------------------------------------------------------
--- 5. USERS & ROLES
+-- 6. USERS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -90,7 +100,7 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 -- -----------------------------------------------------------------------------
--- 6. CLASS SESSIONS (ATTENDANCE HEADERS)
+-- 7. CLASS SESSIONS (ATTENDANCE HEADERS)
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS classes (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -113,10 +123,10 @@ CREATE TABLE IF NOT EXISTS classes (
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX idx_classes_date ON classes(class_date);
+CREATE INDEX IF NOT EXISTS idx_classes_date ON classes(class_date);
 
 -- -----------------------------------------------------------------------------
--- 7. ATTENDANCE RECORDS
+-- 8. ATTENDANCE RECORDS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS attendance_records (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -129,10 +139,10 @@ CREATE TABLE IF NOT EXISTS attendance_records (
     CONSTRAINT idx_class_cadet_unique UNIQUE(class_id, cadet_id)
 );
 
-CREATE INDEX idx_attendance_class ON attendance_records(class_id);
+CREATE INDEX IF NOT EXISTS idx_attendance_class ON attendance_records(class_id);
 
 -- -----------------------------------------------------------------------------
--- 8. ATTENDANCE AUDIT LOGS (IMMUTABLE EDIT HISTORY)
+-- 9. ATTENDANCE AUDIT LOGS (IMMUTABLE EDIT HISTORY)
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS attendance_audit_logs (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -148,7 +158,7 @@ CREATE TABLE IF NOT EXISTS attendance_audit_logs (
 );
 
 -- -----------------------------------------------------------------------------
--- 9. CAMPS & PARTICIPATION
+-- 10. CAMPS & PARTICIPATION
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS camps (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -174,7 +184,7 @@ CREATE TABLE IF NOT EXISTS camp_participants (
 );
 
 -- -----------------------------------------------------------------------------
--- 10. EVENTS & PARTICIPATION
+-- 11. EVENTS & PARTICIPATION
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS events (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -197,7 +207,7 @@ CREATE TABLE IF NOT EXISTS event_participants (
 );
 
 -- -----------------------------------------------------------------------------
--- 11. ANNOUNCEMENTS & NOTICES
+-- 12. ANNOUNCEMENTS & NOTICES
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS announcements (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -214,7 +224,7 @@ CREATE TABLE IF NOT EXISTS announcements (
 );
 
 -- -----------------------------------------------------------------------------
--- 12. CLOUDINARY MEDIA & ALBUMS
+-- 13. CLOUDINARY MEDIA & ALBUMS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS albums (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -242,7 +252,7 @@ CREATE TABLE IF NOT EXISTS media (
 );
 
 -- -----------------------------------------------------------------------------
--- 13. ALUMNI RECORDS
+-- 14. ALUMNI RECORDS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS alumni (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -259,7 +269,7 @@ CREATE TABLE IF NOT EXISTS alumni (
 );
 
 -- -----------------------------------------------------------------------------
--- 14. INSTITUTIONAL ACHIEVEMENTS
+-- 15. INSTITUTIONAL ACHIEVEMENTS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS achievements (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -274,7 +284,7 @@ CREATE TABLE IF NOT EXISTS achievements (
 );
 
 -- -----------------------------------------------------------------------------
--- 15. DIGITAL ARCHIVE & DOCUMENTS
+-- 16. DIGITAL ARCHIVE & DOCUMENTS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS documents (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -288,7 +298,7 @@ CREATE TABLE IF NOT EXISTS documents (
 );
 
 -- -----------------------------------------------------------------------------
--- 16. SYSTEM AUDIT LOGS
+-- 17. SYSTEM AUDIT LOGS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS audit_logs (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -301,4 +311,4 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     details_json JSONB
 );
 
-CREATE INDEX idx_audit_timestamp ON audit_logs(timestamp DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_timestamp ON audit_logs(timestamp DESC);

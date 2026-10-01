@@ -18,28 +18,40 @@ export const handler: Handler = async (event) => {
     if (err) return errorResponse(err, 400);
 
     const { cadetIds, targetYearLevel, academicSessionId } = body;
+    if (!Array.isArray(cadetIds) || cadetIds.length === 0) {
+      return errorResponse('cadetIds must be a non-empty array.', 400);
+    }
 
     const status = targetYearLevel === 'Alumni' ? 'Graduated' : 'Active';
 
-    for (const cadetId of cadetIds) {
-      // Record historical enrollment before updating cadet current year
-      if (academicSessionId) {
-        await queryDb(
-          `INSERT INTO cadet_enrollments (cadet_id, academic_session_id, year_level, status)
-           VALUES ($1, $2, $3, $4)
-           ON CONFLICT (cadet_id, academic_session_id) DO UPDATE SET year_level = EXCLUDED.year_level`,
-          [cadetId, academicSessionId, targetYearLevel, status]
-        );
-      }
+    // 1. Batch enrollment records if academicSessionId provided
+    if (academicSessionId) {
+      const enrollmentValues: string[] = [];
+      const enrollmentParams: any[] = [academicSessionId, targetYearLevel, status];
 
-      // Update cadet master record
-      await queryDb(
-        `UPDATE cadets SET current_year_level = $1, status = $2, updated_at = CURRENT_TIMESTAMP WHERE id = $3`,
-        [targetYearLevel, status, cadetId]
-      );
+      cadetIds.forEach((cadetId) => {
+        const cadetParamIdx = enrollmentParams.length + 1;
+        enrollmentParams.push(cadetId);
+        enrollmentValues.push(`($${cadetParamIdx}, $1, $2, $3)`);
+      });
+
+      const insertEnrollmentsSql = `
+        INSERT INTO cadet_enrollments (cadet_id, academic_session_id, year_level, status)
+        VALUES ${enrollmentValues.join(', ')}
+        ON CONFLICT (cadet_id, academic_session_id) DO UPDATE SET year_level = EXCLUDED.year_level, status = EXCLUDED.status
+      `;
+      await queryDb(insertEnrollmentsSql, enrollmentParams);
     }
 
-    // System audit log
+    // 2. Batch update cadet master records in 1 query using ANY($3)
+    const updateCadetsSql = `
+      UPDATE cadets 
+      SET current_year_level = $1, status = $2, updated_at = CURRENT_TIMESTAMP 
+      WHERE id = ANY($3::uuid[])
+    `;
+    await queryDb(updateCadetsSql, [targetYearLevel, status, cadetIds]);
+
+    // 3. System audit log
     await queryDb(
       `INSERT INTO audit_logs (user_id, user_email, action, target_entity, target_id, details_json)
        VALUES ($1, $2, 'PROMOTE_CADETS', 'Cadet', $3, $4)`,

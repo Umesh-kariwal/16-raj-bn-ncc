@@ -15,12 +15,14 @@ export const handler: Handler = async (event) => {
 
     const { email, password } = body;
 
-    // Check user record in Neon database
+    // Check user record in Neon database (Explicit column selection)
     let users = [];
     try {
-      users = await queryDb('SELECT * FROM users WHERE email = $1 LIMIT 1', [email.toLowerCase()]);
+      users = await queryDb(
+        'SELECT id, email, password_hash, role, cadet_id FROM users WHERE email = $1 LIMIT 1', 
+        [email.toLowerCase()]
+      );
     } catch (dbErr) {
-      // Fallback for bootstrap development if Neon is not yet reachable
       console.warn('DB Connection fallback in auth-login:', dbErr);
     }
 

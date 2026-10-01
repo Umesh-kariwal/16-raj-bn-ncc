@@ -16,17 +16,19 @@ export const handler: Handler = async (event) => {
       if (!classId) return errorResponse('classId parameter is required.', 400);
 
       const rows = await queryDb(
-        `SELECT a.*, c.full_name, c.regimental_no, c.rank 
+        `SELECT a.id, a.class_id, a.cadet_id, a.status, a.marked_at, a.sync_status, 
+                c.full_name, c.regimental_no, c.rank 
          FROM attendance_records a
          JOIN cadets c ON a.cadet_id = c.id
          WHERE a.class_id = $1
-         ORDER BY c.full_name ASC`,
+         ORDER BY c.full_name ASC
+         LIMIT 500`,
         [classId]
       );
       return successResponse(rows);
     }
 
-    // POST /api/attendance (Bulk roll call submission)
+    // POST /api/attendance (Optimized Batch Roll Call Submission - 1 Single Batch Query)
     if (event.httpMethod === 'POST') {
       assertPermission(authUser, 'INSTRUCTOR');
       const body = JSON.parse(event.body || '{}');
@@ -34,11 +36,14 @@ export const handler: Handler = async (event) => {
       if (err) return errorResponse(err, 400);
 
       const { classId, records, clientOperationId } = body;
+      if (!Array.isArray(records) || records.length === 0) {
+        return errorResponse('records must be a non-empty array.', 400);
+      }
 
       // Idempotency check if clientOperationId provided
       if (clientOperationId) {
         const existingOp = await queryDb(
-          `SELECT * FROM audit_logs WHERE target_entity = 'AttendanceSubmission' AND target_id = $1 LIMIT 1`,
+          `SELECT id FROM audit_logs WHERE target_entity = 'AttendanceSubmission' AND target_id = $1 LIMIT 1`,
           [clientOperationId]
         );
         if (existingOp.length > 0) {
@@ -46,39 +51,57 @@ export const handler: Handler = async (event) => {
         }
       }
 
+      // Filter valid records and calculate statistics
+      const validRecords: { cadetId: string; status: string }[] = [];
       let present = 0;
       let absent = 0;
       let leave = 0;
 
       for (const rec of records) {
         if (!isValidAttendanceStatus(rec.status)) continue;
+        validRecords.push(rec);
 
         if (rec.status === 'PRESENT') present++;
         if (rec.status === 'ABSENT') absent++;
         if (rec.status === 'LEAVE') leave++;
-
-        // UPSERT attendance record
-        await queryDb(
-          `INSERT INTO attendance_records (class_id, cadet_id, status, marked_at, sync_status)
-           VALUES ($1, $2, $3, CURRENT_TIMESTAMP, 'SYNCED')
-           ON CONFLICT (class_id, cadet_id) 
-           DO UPDATE SET status = EXCLUDED.status, marked_at = CURRENT_TIMESTAMP`,
-          [classId, rec.cadetId, rec.status]
-        );
       }
 
-      // Update class totals
+      if (validRecords.length === 0) {
+        return errorResponse('No valid attendance records provided.', 400);
+      }
+
+      // Single Batch Multi-Row UPSERT Query to eliminate N+1 database roundtrips
+      const valueClauses: string[] = [];
+      const queryParams: any[] = [classId];
+
+      validRecords.forEach((rec, idx) => {
+        const cadetParamIdx = queryParams.length + 1;
+        const statusParamIdx = queryParams.length + 2;
+        queryParams.push(rec.cadetId, rec.status);
+        valueClauses.push(`($1, $${cadetParamIdx}, $${statusParamIdx}, CURRENT_TIMESTAMP, 'SYNCED')`);
+      });
+
+      const batchUpsertSql = `
+        INSERT INTO attendance_records (class_id, cadet_id, status, marked_at, sync_status)
+        VALUES ${valueClauses.join(', ')}
+        ON CONFLICT (class_id, cadet_id) 
+        DO UPDATE SET status = EXCLUDED.status, marked_at = CURRENT_TIMESTAMP, sync_status = 'SYNCED'
+      `;
+
+      await queryDb(batchUpsertSql, queryParams);
+
+      // Update class summary counters in 1 query
       await queryDb(
         `UPDATE classes SET total_enrolled = $1, present_count = $2, absent_count = $3, leave_count = $4 WHERE id = $5`,
-        [records.length, present, absent, leave, classId]
+        [validRecords.length, present, absent, leave, classId]
       );
 
-      // Log idempotency
+      // Record idempotency audit log
       if (clientOperationId) {
         await queryDb(
           `INSERT INTO audit_logs (user_id, user_email, action, target_entity, target_id, details_json)
            VALUES ($1, $2, 'SUBMIT_ATTENDANCE', 'AttendanceSubmission', $3, $4)`,
-          [authUser?.userId || null, authUser?.email || 'ANO', clientOperationId, JSON.stringify({ classId, total: records.length })]
+          [authUser?.userId || null, authUser?.email || 'ANO', clientOperationId, JSON.stringify({ classId, total: validRecords.length })]
         );
       }
 
@@ -97,19 +120,16 @@ export const handler: Handler = async (event) => {
         return errorResponse('Invalid attendance status.', 400);
       }
 
-      // Get existing record
-      const existing = await queryDb('SELECT * FROM attendance_records WHERE id = $1 LIMIT 1', [attendanceRecordId]);
+      const existing = await queryDb('SELECT id, class_id, cadet_id, status FROM attendance_records WHERE id = $1 LIMIT 1', [attendanceRecordId]);
       if (existing.length === 0) return errorResponse('Attendance record not found.', 404);
 
       const oldRec = existing[0];
 
-      // Update attendance status
       await queryDb(
         'UPDATE attendance_records SET status = $1, marked_at = CURRENT_TIMESTAMP WHERE id = $2',
         [newStatus, attendanceRecordId]
       );
 
-      // Create Audit Entry (Requirement 16)
       await queryDb(
         `INSERT INTO attendance_audit_logs (attendance_record_id, class_id, cadet_id, previous_status, new_status, edited_by_user_id, edited_by_name, reason)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
