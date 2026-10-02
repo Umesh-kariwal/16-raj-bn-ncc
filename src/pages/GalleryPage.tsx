@@ -88,8 +88,8 @@ export const GalleryPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="px-4 pb-4 pt-2 flex items-center justify-between text-[11px] text-[#8B0000] font-semibold border-t border-slate-100">
-                <span>By: {item.photographer || 'NCC Media Cell'}</span>
+              <div className="px-4 pb-3 flex items-center justify-between text-[11px] text-[#0C1E36] font-serif font-bold">
+                <span>16 Raj BN NCC Archive</span>
               </div>
             </div>
           ))

@@ -146,6 +146,11 @@ export interface Camp {
   achievements?: string;
   participatingCadetIds?: string[];
   documentsUrl?: string;
+  campLevel?: string;
+  syllabus?: string[];
+  benefits?: string[];
+  dailySchedule?: string;
+  imageUrl?: string;
 }
 
 export interface EventItem {

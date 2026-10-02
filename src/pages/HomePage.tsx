@@ -520,42 +520,60 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 5. HERITAGE & STRENGTH STATS */}
+      {/* 5. OFFICIAL COLLEGE UNIT SEAT CAPACITY & ENROLMENT STATUS */}
       <section className="bg-[#0C1E36] text-white rounded-3xl p-8 md:p-12 space-y-8 border-2 border-[#B89758]/50 shadow-xl relative overflow-hidden">
         <div className="absolute right-4 bottom-4 opacity-10 pointer-events-none">
           <NCCLogo size="xl" />
         </div>
 
-        <div className="text-center space-y-2 max-w-2xl mx-auto">
-          <span className="text-xs font-serif uppercase tracking-widest text-[#FFD700] font-bold">UNIT STRENGTH & ENROLMENT</span>
-          <h2 className="text-2xl md:text-4xl font-bold font-serif">Active Cadet Roster (2026–27)</h2>
+        <div className="text-center space-y-3 max-w-3xl mx-auto">
+          <span className="text-xs font-serif uppercase tracking-widest text-[#FFD700] font-bold">SANCTIONED UNIT CAPACITY & SEAT QUOTA</span>
+          <h2 className="text-2xl md:text-4xl font-bold font-serif">College NCC Unit Seat Roster (67 Total Seats)</h2>
+          <p className="text-xs md:text-sm text-slate-300 font-sans leading-relaxed">
+            Government Engineering College Barmer operates under a strict sanctioned quota of <strong>67 Total Authorized NCC Seats</strong> for Senior Division (SD) and Senior Wing (SW) cadets.
+          </p>
           <div className="w-16 h-0.5 bg-[#B89758] mx-auto" />
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
-            <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{totalActive}</div>
-            <div className="text-xs text-slate-300 font-bold uppercase">Total Enrolled Cadets</div>
-            <p className="text-[10px] text-slate-400">Senior Division & Senior Wing</p>
+          <div className="p-5 bg-white/5 rounded-2xl border border-white/10 space-y-1.5">
+            <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">26</div>
+            <div className="text-xs text-slate-200 font-bold uppercase">1st Year Cadets</div>
+            <p className="text-[10px] text-slate-400">26 Enrolled Seats (Basic Drill & Theory)</p>
           </div>
 
-          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
-            <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{year1Count}</div>
-            <div className="text-xs text-slate-300 font-bold uppercase">1st Year Cadets</div>
-            <p className="text-[10px] text-slate-400">Basic Drill & Theory Batch</p>
+          <div className="p-5 bg-white/5 rounded-2xl border border-white/10 space-y-1.5">
+            <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">19</div>
+            <div className="text-xs text-slate-200 font-bold uppercase">2nd Year Cadets</div>
+            <p className="text-[10px] text-slate-400">19 Enrolled Seats ('B' Cert Batch)</p>
           </div>
 
-          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
-            <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{year2Count}</div>
-            <div className="text-xs text-slate-300 font-bold uppercase">2nd Year Cadets</div>
-            <p className="text-[10px] text-slate-400">B-Certificate Aspirants</p>
+          <div className="p-5 bg-white/5 rounded-2xl border border-white/10 space-y-1.5">
+            <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">20</div>
+            <div className="text-xs text-slate-200 font-bold uppercase">3rd Year Ranks</div>
+            <p className="text-[10px] text-slate-400">20 Enrolled Seats ('C' Cert / SUO Ranks)</p>
           </div>
 
-          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
-            <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{year3Count}</div>
-            <div className="text-xs text-slate-300 font-bold uppercase">3rd Year Ranks</div>
-            <p className="text-[10px] text-slate-400">SUO / JUO Senior Rank Holders</p>
+          <div className="p-5 bg-[#8B0000]/40 rounded-2xl border border-[#FFD700]/50 space-y-1.5">
+            <div className="text-3xl md:text-4xl font-bold text-emerald-400 font-serif">02</div>
+            <div className="text-xs text-[#FFD700] font-bold uppercase">Open Selection Seats</div>
+            <p className="text-[10px] text-slate-200">Active Enrolment Open Until DGNCC Portal Closes</p>
           </div>
+        </div>
+
+        <div className="bg-[#8B0000]/30 border border-[#B89758]/40 p-4 rounded-2xl text-xs text-slate-200 flex items-center justify-between gap-4 font-sans">
+          <div className="flex items-center space-x-2">
+            <Info className="w-5 h-5 text-[#FFD700] flex-shrink-0" />
+            <span>
+              <strong>Enrolment Notice:</strong> Selection trials for the 2 remaining open seats are actively in progress. Eligible college students can apply until official DGNCC enrolment closes.
+            </span>
+          </div>
+          <button 
+            onClick={() => onNavigate('cadets')}
+            className="px-4 py-2 bg-[#B89758] text-[#0C1E36] font-serif font-bold text-xs rounded-xl whitespace-nowrap hover:bg-[#a38449]"
+          >
+            Check Cadet Roster →
+          </button>
         </div>
       </section>
 

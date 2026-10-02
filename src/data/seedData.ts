@@ -40,7 +40,6 @@ export const INITIAL_DEMO_USERS: User[] = [
   { id: 'user-public', email: 'visitor@16rajncc.inst', name: 'Public Visitor', role: 'PUBLIC' }
 ];
 
-// Helper to generate synthetic demo cadets (Requirement 8)
 const INDIAN_FIRST_NAMES = [
   'Vikram', 'Priya', 'Aditya', 'Meenakshi', 'Rahul', 'Ananya', 'Devendra', 'Kavita',
   'Siddharth', 'Pooja', 'Harsh', 'Neha', 'Gaurav', 'Sunita', 'Manish', 'Ritu',
@@ -52,33 +51,38 @@ const INDIAN_LAST_NAMES = [
   'Shekhawat', 'Meena', 'Gurjar', 'Saini', 'Bhati', 'Chauhan', 'Solanki', 'Gahlot'
 ];
 
+// Helper to generate synthetic demo cadets conforming strictly to official college seat quota (67 Total Sanctioned Seats)
+// 1st Year: 26 Seats | 2nd Year: 19 Seats | 3rd Year: 20 Seats | Open Vacant: 2 Seats (Total 65 Active)
 const generateDemoCadets = (): Cadet[] => {
   const cadets: Cadet[] = [];
   
-  for (let i = 1; i <= 90; i++) {
+  for (let i = 1; i <= 65; i++) {
     const numStr = i.toString().padStart(3, '0');
     let yearLevel: '1st Year' | '2nd Year' | '3rd Year' = '1st Year';
-    let rank = 'Cadet';
+    let rank: 'SUO' | 'JUO' | 'CQMS' | 'Sgt' | 'Cpl' | 'L/Cpl' | 'Cadet' = 'Cadet';
     let joiningYear = 2026;
     let regNoPrefix = '26';
 
-    if (i <= 30) {
+    if (i <= 26) {
+      // 1st Year: 26 Seats
       yearLevel = '1st Year';
-      rank = i % 5 === 0 ? 'CPL' : 'Cadet';
+      rank = i % 5 === 0 ? 'Cpl' : 'Cadet';
       joiningYear = 2026;
       regNoPrefix = '26';
-    } else if (i <= 60) {
+    } else if (i <= 45) {
+      // 2nd Year: 19 Seats (27 to 45)
       yearLevel = '2nd Year';
-      rank = i % 10 === 0 ? 'SGT' : (i % 3 === 0 ? 'CPL' : 'Cadet');
+      rank = i % 8 === 0 ? 'Sgt' : (i % 3 === 0 ? 'Cpl' : 'Cadet');
       joiningYear = 2025;
       regNoPrefix = '25';
     } else {
+      // 3rd Year: 20 Seats (46 to 65)
       yearLevel = '3rd Year';
-      if (i === 61) rank = 'SUO';
-      else if (i <= 64) rank = 'UO';
-      else if (i <= 68) rank = 'CQMS';
-      else if (i <= 75) rank = 'SGT';
-      else rank = 'CPL';
+      if (i === 46) rank = 'SUO';
+      else if (i <= 49) rank = 'JUO';
+      else if (i <= 52) rank = 'CQMS';
+      else if (i <= 58) rank = 'Sgt';
+      else rank = 'Cpl';
       joiningYear = 2024;
       regNoPrefix = '24';
     }
@@ -121,9 +125,9 @@ export const INITIAL_CLASSES: ClassSession[] = [
     classDate: '2026-09-20',
     startTime: '07:00',
     durationHours: 2.0,
-    totalEnrolled: 30,
-    presentCount: 28,
-    absentCount: 2,
+    totalEnrolled: 26,
+    presentCount: 25,
+    absentCount: 1,
     leaveCount: 0,
     qrSessionCode: 'QR-2026-DRILL-1',
     qrExpiresAt: '2026-09-20T08:00:00Z',
@@ -140,9 +144,9 @@ export const INITIAL_CLASSES: ClassSession[] = [
     classDate: '2026-09-21',
     startTime: '07:30',
     durationHours: 2.0,
-    totalEnrolled: 30,
-    presentCount: 27,
-    absentCount: 3,
+    totalEnrolled: 19,
+    presentCount: 18,
+    absentCount: 1,
     leaveCount: 0,
     qrSessionCode: 'QR-2026-WT-2',
     qrExpiresAt: '2026-09-21T08:30:00Z',
@@ -159,9 +163,9 @@ export const INITIAL_CLASSES: ClassSession[] = [
     classDate: '2026-09-22',
     startTime: '08:00',
     durationHours: 2.0,
-    totalEnrolled: 30,
-    presentCount: 29,
-    absentCount: 1,
+    totalEnrolled: 20,
+    presentCount: 20,
+    absentCount: 0,
     leaveCount: 0,
     qrSessionCode: 'QR-2026-MR-3',
     qrExpiresAt: '2026-09-22T09:00:00Z',
@@ -180,33 +184,145 @@ export const INITIAL_CAMPS: Camp[] = [
     id: 'camp-001',
     campName: 'Combined Annual Training Camp (CATC-X)',
     category: 'CATC',
-    location: 'Jodhpur Military Station',
+    location: 'Jodhpur Military Station, Rajasthan',
     startDate: '2026-10-10',
     endDate: '2026-10-20',
-    description: '10-day intensive military training camp covering firing, obstacle course, map reading, and parade drill.',
+    description: '10-day mandatory military training camp covering 0.22 rifle target range firing, 10-obstacle course, squad parade drill, and map reading.',
     anoIncharge: 'Capt. Institutional ANO Incharge',
-    achievements: 'Best Company Drill Trophy & Firing Gold Medal'
+    achievements: 'Best Company Drill Trophy & Firing Gold Medal',
+    campLevel: 'Battalion / Group Level',
+    syllabus: [
+      '.22 Rifle 25-Yard Range Marksmanship',
+      '10-Obstacle Course (Gate Vault, High Wall, Zig-Zag)',
+      'Squad Parade Drill & Turnout Inspection',
+      'Prismatic Compass Map Reading & Grid Bearings'
+    ],
+    benefits: [
+      'Mandatory prerequisite for NCC "B" & "C" Certificate examinations',
+      'Develops high physical stamina, teamwork, and tactical endurance',
+      'Qualifies cadets for selection into RDC & TSC State Contingents'
+    ],
+    dailySchedule: '05:00 AM Physical Training (PT) → 07:30 AM Parade Drill → 10:30 AM Range Firing & Weapon Class → 04:00 PM Obstacle Training → 07:00 PM Cultural Evening & Roll Call'
   },
   {
     id: 'camp-002',
-    campName: 'National Integration Camp (NIC)',
+    campName: 'National Integration Camp (NIC / EBSB)',
     category: 'NIC',
-    location: 'Jaipur, Rajasthan',
+    location: 'Jaipur & Udaipur, Rajasthan',
     startDate: '2026-11-05',
     endDate: '2026-11-16',
-    description: 'National cultural integration camp representing Rajasthan Directorate.',
-    anoIncharge: 'Capt. Institutional ANO Incharge'
+    description: 'National cultural integration camp bringing together 600+ cadets from 17 State Directorates across India under Ek Bharat Shreshtha Bharat.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: '1st Prize Inter-Directorate Cultural Folk Dance',
+    campLevel: 'All-India National Level',
+    syllabus: [
+      'Cultural Exchange & Folk Dance Competitions',
+      'National Heritage Seminars & Leadership Workshops',
+      'Inter-Directorate Quiz & Public Speaking',
+      'Ceremonial Flag Area Exhibition'
+    ],
+    benefits: [
+      'Enhances national integration, secular outlook & interpersonal communication',
+      'Special Directorate Commendation Certificate for SSB Interview',
+      'Direct weightage in Armed Forces Officer Selection'
+    ],
+    dailySchedule: '06:00 AM Yoga & PT → 09:00 AM Cultural Rehearsals → 11:30 AM National Integration Seminars → 05:00 PM Inter-State Competitions → 08:00 PM Cultural Gala'
   },
   {
     id: 'camp-003',
-    campName: 'Republic Day Camp (RDC-2026)',
+    campName: 'Republic Day Camp (RDC-2026 New Delhi)',
     category: 'RDC',
     location: 'Garrison Parade Ground, New Delhi',
     startDate: '2026-01-01',
     endDate: '2026-01-29',
-    description: 'Prestigious national camp culminating in Prime Minister Banner and Rajpath Ceremonial Parade contingent marching.',
+    description: 'The pinnacle national camp of NCC. Selected cadets represent Rajasthan Directorate at Kartavya Path Guard of Honour, Prime Minister Banner Rally, and High Tea receptions.',
     anoIncharge: 'Capt. Institutional ANO Incharge',
-    achievements: 'PM Banner Contingent Drill Shield'
+    achievements: 'Prime Minister Banner Contingent Drill Shield',
+    campLevel: 'Apex All-India National Level',
+    syllabus: [
+      'Kartavya Path Ceremonial Marching Contingent',
+      'Prime Minister Rally Drill & Flag Area Creation',
+      'VVIP Guard of Honour for President & Defence Minister',
+      'All-India Best Cadet Competition'
+    ],
+    benefits: [
+      'Highest national honor for an NCC Cadet in India',
+      'Direct SSB Interview priority for Army, Navy & Air Force Direct Entry',
+      'State Governor & Chief Minister Commendation Cards with cash incentives'
+    ],
+    dailySchedule: '04:30 AM Ceremonial Turnout Inspection → 06:00 AM Kartavya Path Rehearsals → 02:00 PM PM Rally Drill → 07:00 PM VVIP Reception Showcase'
+  },
+  {
+    id: 'camp-004',
+    campName: 'Thal Sainik Camp (TSC Army Wing)',
+    category: 'TSC',
+    location: 'DG NCC Camp Complex, New Delhi',
+    startDate: '2026-09-01',
+    endDate: '2026-09-12',
+    description: 'Specialized military commando-style camp focusing on advanced obstacle course speed runs, map reading, judging distance, and weapon firing precision.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: 'Gold Medal Obstacle Course & Silver Firing Trophy',
+    campLevel: 'All-India Specialized Military Level',
+    syllabus: [
+      'Advanced 10-Obstacle Course Speed Competition',
+      'Night Map Reading & Prismatic Compass Navigation',
+      'Judging Distance & Field Signals',
+      'Snap Firing & Weapon Assembling Drills'
+    ],
+    benefits: [
+      'Commando-style military tactical training recognized by SSB Boards',
+      '20 Extra Bonus Marks in Agniveer & Indian Army Direct Recruitment',
+      'Special TSC Commendation Badge on Uniform'
+    ],
+    dailySchedule: '05:00 AM Obstacle Speed Runs → 08:30 AM Map Reading Test → 11:30 AM Snap Firing Range → 03:30 PM Tactical Field Craft → 07:00 PM Roll Call'
+  },
+  {
+    id: 'camp-005',
+    campName: 'All India Trekking Camp (Mount Abu / Sirohi)',
+    category: 'Trekking',
+    location: 'Mount Abu, Sirohi & Garhwal Hills',
+    startDate: '2026-05-10',
+    endDate: '2026-05-20',
+    description: 'High-altitude mountain trekking expedition covering 60+ km terrain, rock climbing, wilderness survival, and environmental conservation.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: 'Completed 65 km Mountain Trail Certificate',
+    campLevel: 'All-India Adventure Level',
+    syllabus: [
+      '60+ km Mountain Trail Navigation & Trekking',
+      'High-Altitude Survival Techniques & Wilderness First Aid',
+      'Rock Climbing & Rappelling Basics',
+      'Environmental Conservation & Eco-Awareness'
+    ],
+    benefits: [
+      'Builds supreme physical endurance, stamina, and outdoor mental toughness',
+      'Official Adventure Trekking Badge awarded by DG NCC',
+      'High weightage for Adventure Sports & Armed Forces SSB'
+    ],
+    dailySchedule: '05:30 AM Mountain Briefing → 06:30 AM 15-km Daily Trek Trail → 02:00 PM Base Camp Setup → 05:30 PM Wilderness Survival Lectures → 08:00 PM Campfire'
+  },
+  {
+    id: 'camp-006',
+    campName: 'Army Attachment Camp (AAC Infantry Brigade)',
+    category: 'Army Attachment',
+    location: 'Jodhpur Military Garrison / Infantry Unit',
+    startDate: '2026-08-01',
+    endDate: '2026-08-15',
+    description: '15-day immersive attachment with regular Indian Army Infantry Units, experiencing live firing, 7.62 SLR & LMG overview, tactical field drills, and officer mess routines.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: 'Best Attached Unit Cadet Commendation',
+    campLevel: 'Regular Indian Army Garrison Level',
+    syllabus: [
+      'Infantry Battle Tactics & Section Formations',
+      '7.62mm SLR & LMG Weapon Familiarization',
+      'Army Physical Efficiency Test (BPET / PPT)',
+      'Officer Mess Etiquette & Military Life Experience'
+    ],
+    benefits: [
+      'Direct firsthand experience of regular Indian Army Officer life',
+      'Army Brigade Commander Attachment Certificate',
+      'Immense motivation and practical advantage in SSB Interviews'
+    ],
+    dailySchedule: '05:30 AM Army Battalion PT → 08:00 AM Unit Parade → 10:30 AM Tactical Battle Drill → 04:00 PM Weapon Simulator & Sports → 07:30 PM Officer Mess Briefing'
   }
 ];
 
@@ -269,9 +385,9 @@ export const INITIAL_ALBUMS: Album[] = [
   },
   {
     id: 'alb-003',
-    title: 'Annual Training Camps (CATC & NIC)',
+    title: 'Annual Training Camps (CATC, NIC & Trekking)',
     category: 'Camps',
-    description: 'Obstacle courses, rifle target range firing, and camp cultural events.',
+    description: 'Obstacle courses, rifle target range firing, and mountain trekking camps.',
     isPublic: true
   }
 ];
@@ -282,11 +398,10 @@ export const INITIAL_MEDIA: MediaItem[] = [
     albumId: 'alb-001',
     title: 'Cadet Squad Drill Practice',
     mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80',
+    url: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=400&q=80',
     caption: '16 Raj BN NCC cadets practicing squad drill formation.',
     isPublic: true,
-    photographer: 'NCC Media Team',
     uploadedAt: '2026-09-15T10:00:00Z'
   },
   {
@@ -298,56 +413,7 @@ export const INITIAL_MEDIA: MediaItem[] = [
     thumbnailUrl: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=400&q=80',
     caption: '16 Raj BN NCC Guard of Honour contingent during Flag Hoisting.',
     isPublic: true,
-    photographer: 'College Photographer',
     uploadedAt: '2026-08-15T09:00:00Z'
-  },
-  {
-    id: 'med-003',
-    albumId: 'alb-001',
-    title: '.22 Rifle Firing Target Range Practice',
-    mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=800&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=400&q=80',
-    caption: 'Cadet rifle firing practice at 25-yard target range.',
-    isPublic: true,
-    photographer: 'Range Officer',
-    uploadedAt: '2026-09-10T11:00:00Z'
-  },
-  {
-    id: 'med-004',
-    albumId: 'alb-003',
-    title: 'CATC Obstacle Course & Tactical Camp',
-    mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=800&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=400&q=80',
-    caption: '10-day CATC obstacle course training and tactical camp site.',
-    isPublic: true,
-    photographer: 'Camp Media Officer',
-    uploadedAt: '2026-07-20T14:00:00Z'
-  },
-  {
-    id: 'med-005',
-    albumId: 'alb-002',
-    title: 'Republic Day Ceremonial Marching Contingent',
-    mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=800&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=400&q=80',
-    caption: 'Marching contingent representing 16 Raj BN NCC on Republic Day.',
-    isPublic: true,
-    photographer: 'State PRO',
-    uploadedAt: '2026-01-26T10:00:00Z'
-  },
-  {
-    id: 'med-006',
-    albumId: 'alb-003',
-    title: 'Social Service Tree Plantation Drive',
-    mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1569012871812-f38ee64cd54c?auto=format&fit=crop&w=800&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1569012871812-f38ee64cd54c?auto=format&fit=crop&w=400&q=80',
-    caption: 'Cadets planting saplings during Swachh Bharat cleanliness drive.',
-    isPublic: true,
-    photographer: 'NCC Social Cell',
-    uploadedAt: '2026-08-16T12:00:00Z'
   }
 ];
 
