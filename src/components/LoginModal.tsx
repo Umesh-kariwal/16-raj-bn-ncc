@@ -42,56 +42,56 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
       <div className="bg-white border border-slate-200 w-full max-w-md rounded-xl shadow-2xl overflow-hidden flex flex-col">
         
         {/* Header */}
-        <div className="bg-[#0a192f] text-white p-4 border-t-4 border-[#FF9933] flex justify-between items-center">
-          <div className="flex items-center space-x-2 font-bold text-sm">
-            <Shield className="w-5 h-5 text-amber-400" />
-            <span>INSTITUTIONAL LOGIN</span>
+        <div className="bg-forest text-parchment p-4 border-b border-brass/40 flex justify-between items-center">
+          <div className="flex items-center space-x-2 font-serif font-bold text-sm">
+            <Shield className="w-5 h-5 text-brass-light" />
+            <span>CADET & ANO PORTAL LOGIN</span>
           </div>
-          <button onClick={onClose} className="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 min-h-[44px] min-w-[44px] flex items-center justify-center">
+          <button onClick={onClose} className="text-parchment/70 hover:text-white p-1 rounded hover:bg-forest-light min-h-[44px] min-w-[44px] flex items-center justify-center">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs bg-parchment">
           <div className="text-center space-y-1">
-            <h3 className="text-base font-bold text-slate-900 font-serif">Sign in to 16 Raj BN NCC Portal</h3>
-            <p className="text-slate-500 text-[11px]">Enter your authorized unit email and secure password.</p>
+            <h3 className="text-base font-bold text-forest font-serif">Sign in to 16 Raj BN NCC Portal</h3>
+            <p className="text-forest/70 text-[11px] font-sans">Enter authorized unit email and password credentials.</p>
           </div>
 
           {error && (
-            <div className="bg-rose-50 border border-rose-300 p-3 rounded-lg text-rose-800 text-xs flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+            <div className="bg-burgundy/10 border border-burgundy/30 p-3 rounded text-burgundy text-xs flex items-center space-x-2">
+              <AlertCircle className="w-4 h-4 text-burgundy flex-shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="space-y-1.5">
-            <label className="block text-slate-700 font-bold">Institutional Email Address:</label>
+          <div className="space-y-1.5 font-sans">
+            <label className="block text-forest font-bold">Institutional Email Address:</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
+              <Mail className="w-4 h-4 text-forest/40 absolute left-3 top-3.5" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. ano@16rajncc.inst or cadet001@16rajncc.inst"
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-9 pr-3 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-600 text-xs font-medium min-h-[44px]"
+                className="w-full bg-ivory border border-brass/40 rounded pl-9 pr-3 py-2.5 text-forest placeholder-forest/40 focus:outline-none focus:border-brass text-xs font-medium min-h-[44px]"
               />
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-slate-700 font-bold">Account Password:</label>
+          <div className="space-y-1.5 font-sans">
+            <label className="block text-forest font-bold">Account Password:</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
+              <Lock className="w-4 h-4 text-forest/40 absolute left-3 top-3.5" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-9 pr-3 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-600 text-xs font-medium min-h-[44px]"
+                className="w-full bg-ivory border border-brass/40 rounded pl-9 pr-3 py-2.5 text-forest placeholder-forest/40 focus:outline-none focus:border-brass text-xs font-medium min-h-[44px]"
               />
             </div>
           </div>
@@ -100,7 +100,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow-md transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-50 min-h-[48px]"
+              className="w-full py-3 bg-brass hover:bg-brass-dark text-forest font-serif font-bold text-xs uppercase tracking-wider rounded shadow flex items-center justify-center space-x-1.5 disabled:opacity-50 min-h-[48px]"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{isLoading ? 'Verifying Credentials...' : 'Authenticate Account'}</span>

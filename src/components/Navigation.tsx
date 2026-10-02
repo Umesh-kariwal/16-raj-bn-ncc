@@ -56,9 +56,9 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <>
       {/* Desktop Main Institutional Navigation Bar */}
-      <nav className="bg-slate-900 border-b border-slate-800 hidden md:block no-print">
+      <nav className="bg-forest-dark border-b border-brass/30 hidden md:block no-print">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex space-x-1.5 overflow-x-auto py-2">
+          <div className="flex space-x-1 overflow-x-auto py-1.5">
             {visibleItems.map(item => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -66,15 +66,15 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleSelectTab(item.id)}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap min-h-[40px] ${
+                  className={`flex items-center space-x-2 px-3.5 py-1.5 rounded text-xs font-semibold transition-all whitespace-nowrap min-h-[38px] ${
                     isActive 
-                      ? 'bg-amber-500 text-slate-950 font-bold shadow-md' 
+                      ? 'bg-brass text-forest font-bold shadow-sm' 
                       : item.highlight 
-                        ? 'bg-stone-800 text-amber-300 border border-stone-700 hover:bg-stone-700' 
-                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                        ? 'bg-forest-light text-brass-light border border-brass/40 hover:bg-forest' 
+                        : 'text-parchment/80 hover:bg-forest-light hover:text-white'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -83,20 +83,20 @@ export const Navigation: React.FC<NavigationProps> = ({
         </div>
       </nav>
 
-      {/* Mobile Drawer Menu (One-Handed Mobile Use - Requirement 5 & 16) */}
+      {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex justify-end animate-fade-in no-print">
-          <div className="w-4/5 max-w-xs bg-white text-slate-900 h-full shadow-2xl flex flex-col justify-between border-l border-slate-200">
+        <div className="md:hidden fixed inset-0 z-50 bg-forest-dark/80 backdrop-blur-xs flex justify-end animate-fade-in no-print">
+          <div className="w-4/5 max-w-xs bg-parchment text-forest h-full shadow-2xl flex flex-col justify-between border-l border-brass/40">
             <div>
               {/* Drawer Header */}
-              <div className="bg-[#0a192f] text-white p-4 border-t-4 border-[#FF9933] flex justify-between items-center">
+              <div className="bg-forest text-parchment p-4 border-b border-brass/40 flex justify-between items-center">
                 <div>
                   <div className="font-bold font-serif text-sm">16 Raj BN NCC</div>
-                  <div className="text-[10px] text-amber-400">Navigation Menu</div>
+                  <div className="text-[10px] text-brass-light font-serif">College Unit Navigation</div>
                 </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 text-slate-300 hover:text-white rounded-lg hover:bg-slate-800 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                  className="p-1.5 text-parchment/80 hover:text-white rounded hover:bg-forest-light min-h-[44px] min-w-[44px] flex items-center justify-center"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -111,19 +111,19 @@ export const Navigation: React.FC<NavigationProps> = ({
                     <button
                       key={item.id}
                       onClick={() => handleSelectTab(item.id)}
-                      className={`w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-semibold transition-all min-h-[44px] ${
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded text-xs font-semibold transition-all min-h-[44px] ${
                         isActive 
-                          ? 'bg-[#0a192f] text-white shadow font-bold' 
+                          ? 'bg-forest text-parchment shadow font-bold' 
                           : item.highlight
-                            ? 'bg-amber-50 text-amber-900 font-bold border border-amber-200'
-                            : 'text-slate-700 hover:bg-slate-100'
+                            ? 'bg-brass/20 text-forest font-bold border border-brass/40'
+                            : 'text-forest/80 hover:bg-ivory'
                       }`}
                     >
                       <div className="flex items-center space-x-3">
-                        <Icon className={`w-5 h-5 ${isActive ? 'text-amber-400' : 'text-slate-500'}`} />
+                        <Icon className={`w-4 h-4 ${isActive ? 'text-brass-light' : 'text-olive'}`} />
                         <span>{item.label}</span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-slate-400" />
+                      <ChevronRight className="w-4 h-4 text-forest/40" />
                     </button>
                   );
                 })}
@@ -131,7 +131,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             </div>
 
             {/* Drawer Footer */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 text-center text-xs text-slate-500">
+            <div className="p-4 bg-ivory border-t border-brass/30 text-center text-[11px] text-forest/70 font-serif">
               Government Engineering College, Barmer
             </div>
           </div>

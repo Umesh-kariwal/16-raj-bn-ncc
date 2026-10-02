@@ -5,8 +5,8 @@
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #FAF8F2;
+    color: #17251F;
   }
 
   h1, h2, h3, .font-serif {
@@ -14,20 +14,20 @@
   }
 }
 
-/* Custom Scrollbar for Light Institutional Theme */
+/* Custom Scrollbar for Heritage Institutional Theme */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #F3EFE5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #A88A52;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #927744;
 }
 
 /* Dedicated Official Print Stylesheet for A4 Attendance Registers (Requirement 47) */
