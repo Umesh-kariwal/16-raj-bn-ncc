@@ -6,24 +6,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        parchment: "#FAF8F2",
-        ivory: "#F7F4EC",
-        forest: {
-          DEFAULT: "#17251F",
-          dark: "#111C17",
-          light: "#24352B",
-        },
-        olive: {
-          DEFAULT: "#66705A",
-          dark: "#4B5342",
-          light: "#747A62",
-        },
-        brass: {
-          DEFAULT: "#A88A52",
-          light: "#B39A68",
-          dark: "#927744",
-        },
-        burgundy: "#5A2528",
+        canvas: "#FAF9F6",
+        surface: "#FFFFFF",
+        ncc: {
+          navy: "#0C1E36",
+          navyDark: "#071324",
+          red: "#8B0000",
+          redDark: "#660000",
+          brass: "#B89758",
+          brassLight: "#D4B87B",
+          brassDark: "#8C6E35",
+          olive: "#4A5546",
+          border: "#E5E2D9",
+        }
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
