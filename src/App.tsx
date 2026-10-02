@@ -4,7 +4,7 @@ import { AppProvider } from './context/AppContext';
 import { Header } from './components/Header';
 import { Navigation } from './components/Navigation';
 import { OfficialFooter } from './components/OfficialFooter';
-import { NCCSongModal } from './components/NCCSongModal';
+import { LoginModal } from './components/LoginModal';
 
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -20,14 +20,15 @@ import { AdminPage } from './pages/AdminPage';
 
 export const AppContent: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('home');
-  const [isSongModalOpen, setIsSongModalOpen] = useState<boolean>(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const renderActiveTab = () => {
     switch (activeTab) {
       case 'home':
-        return <HomePage onNavigate={(tab) => setActiveTab(tab)} onOpenSongModal={() => setIsSongModalOpen(true)} />;
+        return <HomePage onNavigate={(tab) => setActiveTab(tab)} />;
       case 'about':
-        return <AboutPage onOpenSongModal={() => setIsSongModalOpen(true)} />;
+        return <AboutPage />;
       case 'cadets':
         return <CadetsPage />;
       case 'attendance':
@@ -47,18 +48,23 @@ export const AppContent: React.FC = () => {
       case 'admin':
         return <AdminPage />;
       default:
-        return <HomePage onNavigate={(tab) => setActiveTab(tab)} onOpenSongModal={() => setIsSongModalOpen(true)} />;
+        return <HomePage onNavigate={(tab) => setActiveTab(tab)} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between font-sans">
       <div>
-        <Header />
+        <Header 
+          onOpenLoginModal={() => setIsLoginModalOpen(true)}
+          mobileMenuOpen={mobileMenuOpen}
+          setMobileMenuOpen={setMobileMenuOpen}
+        />
         <Navigation 
           activeTab={activeTab} 
-          setActiveTab={setActiveTab} 
-          onOpenSongModal={() => setIsSongModalOpen(true)} 
+          setActiveTab={setActiveTab}
+          mobileMenuOpen={mobileMenuOpen}
+          setMobileMenuOpen={setMobileMenuOpen}
         />
         
         <main className="max-w-7xl mx-auto px-4 pt-6">
@@ -68,10 +74,10 @@ export const AppContent: React.FC = () => {
 
       <OfficialFooter />
 
-      {/* Global Song Player Modal */}
-      <NCCSongModal 
-        isOpen={isSongModalOpen} 
-        onClose={() => setIsSongModalOpen(false)} 
+      {/* Institutional Login Modal */}
+      <LoginModal 
+        isOpen={isLoginModalOpen} 
+        onClose={() => setIsLoginModalOpen(false)} 
       />
     </div>
   );

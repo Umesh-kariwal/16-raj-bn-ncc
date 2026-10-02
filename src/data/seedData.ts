@@ -18,13 +18,13 @@ import {
 export const INITIAL_UNIT_CONFIG: SchoolUnitConfig = {
   id: 'unit-config-1',
   unitName: '16 Raj BN NCC',
-  collegeName: 'Government Engineering College, Barmer [Configurable]',
-  anoName: 'Capt. Institutional ANO [Configurable]',
+  collegeName: 'Government Engineering College, Barmer',
+  anoName: 'Capt. Institutional ANO Incharge',
   motto: 'Unity and Discipline (एकता और अनुशासन)',
   contactEmail: 'gecbarmer.ncc@gmail.com',
   contactPhone: '+91-2982-XXXXXX',
   address: 'Barmer, Rajasthan, India',
-  logoUrl: 'https://images.unsplash.com/photo-1579912437766-798725895782?auto=format&fit=crop&w=400&q=80' // Placeholder institutional crest
+  logoUrl: '/favicon.svg'
 };
 
 export const INITIAL_ACADEMIC_SESSIONS: AcademicSession[] = [
@@ -34,259 +34,195 @@ export const INITIAL_ACADEMIC_SESSIONS: AcademicSession[] = [
 ];
 
 export const INITIAL_DEMO_USERS: User[] = [
-  { id: 'user-admin', email: 'admin@ncc.inst', name: 'Commanding Officer / Admin', role: 'ADMIN' },
-  { id: 'user-ano', email: 'ano@ncc.inst', name: 'Capt. Dr. ANO Incharge', role: 'INSTRUCTOR' },
-  { id: 'user-cadet', email: 'suo.cadet@ncc.inst', name: 'Senior Under Officer [SUO Cadet]', role: 'CADET', cadetId: 'cdt-001' },
-  { id: 'user-public', email: 'visitor@ncc.inst', name: 'Public Visitor', role: 'PUBLIC' }
+  { id: 'user-admin', email: 'admin@16rajncc.inst', name: 'Commanding Officer / Admin', role: 'ADMIN' },
+  { id: 'user-ano', email: 'ano@16rajncc.inst', name: 'Capt. Institutional ANO Incharge', role: 'INSTRUCTOR' },
+  { id: 'user-cadet', email: 'cadet001@16rajncc.inst', name: 'Cadet 001 [Demo Cadet]', role: 'CADET', cadetId: 'demo-cdt-001' },
+  { id: 'user-public', email: 'visitor@16rajncc.inst', name: 'Public Visitor', role: 'PUBLIC' }
 ];
 
-export const INITIAL_CADETS: Cadet[] = [
-  // 3rd Year Cadets (Senior Rank Holders)
-  {
-    id: 'cdt-001',
-    fullName: 'Senior Under Officer [Placeholder]',
-    regimentalNo: 'RJ/24/SD/A/100101',
-    rank: 'SUO',
-    company: 'A Coy',
-    bloodGroup: 'B+',
-    joiningYear: 2024,
-    currentYearLevel: '3rd Year',
-    status: 'Active',
-    contactNo: '+91-98290XXXX1',
-    email: 'suo.cadet@ncc.inst',
-    campsAttendedCount: 3,
-    overallAttendancePercentage: 94.5
-  },
-  {
-    id: 'cdt-002',
-    fullName: 'Junior Under Officer 1 [Placeholder]',
-    regimentalNo: 'RJ/24/SD/A/100102',
-    rank: 'JUO',
-    company: 'A Coy',
-    bloodGroup: 'O+',
-    joiningYear: 2024,
-    currentYearLevel: '3rd Year',
-    status: 'Active',
-    contactNo: '+91-98290XXXX2',
-    email: 'juo1@ncc.inst',
-    campsAttendedCount: 2,
-    overallAttendancePercentage: 91.0
-  },
-  {
-    id: 'cdt-003',
-    fullName: 'Company Quartermaster Sergeant [Placeholder]',
-    regimentalNo: 'RJ/24/SD/A/100103',
-    rank: 'CQMS',
-    company: 'A Coy',
-    bloodGroup: 'A+',
-    joiningYear: 2024,
-    currentYearLevel: '3rd Year',
-    status: 'Active',
-    campsAttendedCount: 2,
-    overallAttendancePercentage: 88.0
-  },
+// Helper to generate synthetic demo cadets (Requirement 8)
+// 1st Year: Cadet 001 - 030 | 2nd Year: Cadet 031 - 060 | 3rd Year: Cadet 061 - 090
+const generateDemoCadets = (): Cadet[] => {
+  const cadets: Cadet[] = [];
+  
+  for (let i = 1; i <= 90; i++) {
+    const numStr = i.toString().padStart(3, '0');
+    let yearLevel: '1st Year' | '2nd Year' | '3rd Year' = '1st Year';
+    let rank = 'Cadet';
+    let joiningYear = 2026;
+    let regNoPrefix = '26';
 
-  // 2nd Year Cadets
-  {
-    id: 'cdt-004',
-    fullName: 'Sergeant Cadet 1 [Placeholder]',
-    regimentalNo: 'RJ/25/SD/A/100201',
-    rank: 'Sgt',
-    company: 'A Coy',
-    bloodGroup: 'AB+',
-    joiningYear: 2025,
-    currentYearLevel: '2nd Year',
-    status: 'Active',
-    campsAttendedCount: 1,
-    overallAttendancePercentage: 92.0
-  },
-  {
-    id: 'cdt-005',
-    fullName: 'Corporal Cadet 1 [Placeholder]',
-    regimentalNo: 'RJ/25/SD/A/100202',
-    rank: 'Cpl',
-    company: 'A Coy',
-    bloodGroup: 'O-',
-    joiningYear: 2025,
-    currentYearLevel: '2nd Year',
-    status: 'Active',
-    campsAttendedCount: 1,
-    overallAttendancePercentage: 85.0
-  },
-  {
-    id: 'cdt-006',
-    fullName: 'Lance Corporal Cadet 1 [Placeholder]',
-    regimentalNo: 'RJ/25/SD/A/100203',
-    rank: 'L/Cpl',
-    company: 'A Coy',
-    bloodGroup: 'B+',
-    joiningYear: 2025,
-    currentYearLevel: '2nd Year',
-    status: 'Active',
-    campsAttendedCount: 1,
-    overallAttendancePercentage: 79.5
-  },
+    if (i <= 30) {
+      yearLevel = '1st Year';
+      rank = i % 5 === 0 ? 'CPL' : 'Cadet';
+      joiningYear = 2026;
+      regNoPrefix = '26';
+    } else if (i <= 60) {
+      yearLevel = '2nd Year';
+      rank = i % 10 === 0 ? 'SGT' : (i % 3 === 0 ? 'CPL' : 'Cadet');
+      joiningYear = 2025;
+      regNoPrefix = '25';
+    } else {
+      yearLevel = '3rd Year';
+      if (i === 61) rank = 'SUO';
+      else if (i <= 64) rank = 'UO';
+      else if (i <= 68) rank = 'CQMS';
+      else if (i <= 75) rank = 'SGT';
+      else rank = 'CPL';
+      joiningYear = 2024;
+      regNoPrefix = '24';
+    }
 
-  // 1st Year Cadets (Fresh Recruits)
-  {
-    id: 'cdt-007',
-    fullName: 'Recruit Cadet 101 [Placeholder]',
-    regimentalNo: 'RJ/26/SD/A/100301',
-    rank: 'Cadet',
-    company: 'A Coy',
-    bloodGroup: 'A+',
-    joiningYear: 2026,
-    currentYearLevel: '1st Year',
-    status: 'Active',
-    campsAttendedCount: 0,
-    overallAttendancePercentage: 96.0
-  },
-  {
-    id: 'cdt-008',
-    fullName: 'Recruit Cadet 102 [Placeholder]',
-    regimentalNo: 'RJ/26/SD/A/100302',
-    rank: 'Cadet',
-    company: 'A Coy',
-    bloodGroup: 'B+',
-    joiningYear: 2026,
-    currentYearLevel: '1st Year',
-    status: 'Active',
-    campsAttendedCount: 0,
-    overallAttendancePercentage: 88.5
-  },
-  {
-    id: 'cdt-009',
-    fullName: 'Recruit Cadet 103 [Placeholder]',
-    regimentalNo: 'RJ/26/SW/A/100303',
-    rank: 'Cadet',
-    company: 'A Coy',
-    bloodGroup: 'O+',
-    joiningYear: 2026,
-    currentYearLevel: '1st Year',
-    status: 'Active',
-    campsAttendedCount: 0,
-    overallAttendancePercentage: 90.0
+    const company = i % 2 === 0 ? 'A Coy' : 'B Coy';
+
+    cadets.push({
+      id: `demo-cdt-${numStr}`,
+      fullName: `Cadet ${numStr} [DEMO]`,
+      regimentalNo: `RJ/${regNoPrefix}/SD/A/100${numStr}`,
+      rank,
+      company,
+      bloodGroup: ['A+', 'B+', 'O+', 'AB+'][i % 4],
+      joiningYear,
+      currentYearLevel: yearLevel,
+      status: 'Active',
+      contactNo: `+91-98290${numStr}12`,
+      email: `cadet${numStr}@16rajncc.inst`,
+      campsAttendedCount: yearLevel === '3rd Year' ? 2 : (yearLevel === '2nd Year' ? 1 : 0),
+      overallAttendancePercentage: 85 + (i % 15)
+    });
   }
-];
+
+  return cadets;
+};
+
+export const INITIAL_CADETS: Cadet[] = generateDemoCadets();
 
 export const INITIAL_CLASSES: ClassSession[] = [
   {
-    id: 'cls-101',
+    id: 'cls-001',
     academicSessionId: 'session-2026-27',
-    yearLevel: '2nd Year',
+    yearLevel: '1st Year',
     trainingType: 'Drill',
-    topic: 'Squad Drill & Turnout Movements',
-    instructorName: 'Capt. Institutional ANO',
-    location: 'Parade Ground',
-    classDate: '2026-10-01',
+    topic: 'Basic Squad Drill & Foot Movements',
+    instructorName: 'Capt. Institutional ANO Incharge',
+    location: 'College Parade Ground',
+    classDate: '2026-09-20',
     startTime: '07:00',
-    durationHours: 2,
-    totalEnrolled: 3,
-    presentCount: 2,
-    absentCount: 1,
+    durationHours: 2.0,
+    totalEnrolled: 30,
+    presentCount: 28,
+    absentCount: 2,
     leaveCount: 0,
-    qrSessionCode: 'QR-DRILL-10012',
-    createdBy: 'user-ano',
-    createdAt: '2026-10-01T07:00:00Z'
+    qrSessionCode: 'QR-2026-DRILL-1',
+    qrExpiresAt: '2026-09-20T08:00:00Z',
+    createdAt: '2026-09-20T06:30:00Z'
   },
   {
-    id: 'cls-102',
+    id: 'cls-002',
+    academicSessionId: 'session-2026-27',
+    yearLevel: '2nd Year',
+    trainingType: 'Weapon Training',
+    topic: '.22 Rifle Stripping, Cleaning & Reassembling',
+    instructorName: 'SGT Instructor',
+    location: 'Armoury & Firing Range',
+    classDate: '2026-09-21',
+    startTime: '07:30',
+    durationHours: 2.0,
+    totalEnrolled: 30,
+    presentCount: 27,
+    absentCount: 3,
+    leaveCount: 0,
+    qrSessionCode: 'QR-2026-WT-2',
+    qrExpiresAt: '2026-09-21T08:30:00Z',
+    createdAt: '2026-09-21T07:00:00Z'
+  },
+  {
+    id: 'cls-003',
     academicSessionId: 'session-2026-27',
     yearLevel: '3rd Year',
-    trainingType: 'Weapon Training',
-    topic: '0.22 Rifle Stripping, Assembling & Maintenance',
-    instructorName: 'Subedar Major / Permanent Staff',
-    location: 'Weapon Store / Firing Deck',
-    classDate: '2026-09-28',
+    trainingType: 'Map Reading',
+    topic: 'Grid References & Prismatic Compass Operation',
+    instructorName: 'SUO Cadet Instructor',
+    location: 'Obstacle Course Field',
+    classDate: '2026-09-22',
     startTime: '08:00',
-    durationHours: 2,
-    totalEnrolled: 3,
-    presentCount: 3,
-    absentCount: 0,
+    durationHours: 2.0,
+    totalEnrolled: 30,
+    presentCount: 29,
+    absentCount: 1,
     leaveCount: 0,
-    createdBy: 'user-ano',
-    createdAt: '2026-09-28T08:00:00Z'
+    qrSessionCode: 'QR-2026-MR-3',
+    qrExpiresAt: '2026-09-22T09:00:00Z',
+    createdAt: '2026-09-22T07:30:00Z'
   }
 ];
 
 export const INITIAL_ATTENDANCE: AttendanceRecord[] = [
-  { id: 'att-1', classId: 'cls-101', cadetId: 'cdt-004', status: 'PRESENT', markedAt: '2026-10-01T07:15:00Z', syncStatus: 'SYNCED' },
-  { id: 'att-2', classId: 'cls-101', cadetId: 'cdt-005', status: 'PRESENT', markedAt: '2026-10-01T07:15:00Z', syncStatus: 'SYNCED' },
-  { id: 'att-3', classId: 'cls-101', cadetId: 'cdt-006', status: 'ABSENT', markedAt: '2026-10-01T07:15:00Z', syncStatus: 'SYNCED' },
-  
-  { id: 'att-4', classId: 'cls-102', cadetId: 'cdt-001', status: 'PRESENT', markedAt: '2026-09-28T08:10:00Z', syncStatus: 'SYNCED' },
-  { id: 'att-5', classId: 'cls-102', cadetId: 'cdt-002', status: 'PRESENT', markedAt: '2026-09-28T08:10:00Z', syncStatus: 'SYNCED' },
-  { id: 'att-6', classId: 'cls-102', cadetId: 'cdt-003', status: 'PRESENT', markedAt: '2026-09-28T08:10:00Z', syncStatus: 'SYNCED' }
+  { id: 'att-001', classId: 'cls-001', cadetId: 'demo-cdt-001', status: 'PRESENT', markedAt: '2026-09-20T07:10:00Z', syncStatus: 'SYNCED' },
+  { id: 'att-002', classId: 'cls-001', cadetId: 'demo-cdt-002', status: 'PRESENT', markedAt: '2026-09-20T07:11:00Z', syncStatus: 'SYNCED' },
+  { id: 'att-003', classId: 'cls-001', cadetId: 'demo-cdt-003', status: 'ABSENT', markedAt: '2026-09-20T07:12:00Z', syncStatus: 'SYNCED' }
 ];
 
 export const INITIAL_CAMPS: Camp[] = [
   {
-    id: 'camp-1',
-    campName: 'Combined Annual Training Camp (CATC-10)',
+    id: 'camp-001',
+    campName: 'Combined Annual Training Camp (CATC-X)',
     category: 'CATC',
-    location: 'NCC Training Ground, Barmer',
-    startDate: '2026-11-10',
-    endDate: '2026-11-19',
-    description: '10-day residential annual training camp focusing on physical fitness, squad drill, firing competition, and obstacle course.',
-    anoIncharge: 'Capt. Institutional ANO',
-    achievements: 'Best Unit Trophy & Drill Competition Winners [Placeholder]',
-    participatingCadetIds: ['cdt-001', 'cdt-002', 'cdt-004']
+    location: 'Jodhpur Military Station',
+    startDate: '2026-10-10',
+    endDate: '2026-10-20',
+    description: '10-day intensive military training camp covering firing, obstacle course, map reading, and parade drill.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: 'Best Company Drill Trophy & Firing Gold Medal'
   },
   {
-    id: 'camp-2',
-    campName: 'National Integration Camp (NIC / EBSB)',
+    id: 'camp-002',
+    campName: 'National Integration Camp (NIC)',
     category: 'NIC',
     location: 'Jaipur, Rajasthan',
-    startDate: '2026-08-01',
-    endDate: '2026-08-12',
-    description: 'National integration program bringing together NCC cadets across 17 Directorates for cultural exchange and leadership.',
-    anoIncharge: 'ANO Coordinator',
-    achievements: 'Cultural Performance 1st Prize [Placeholder]',
-    participatingCadetIds: ['cdt-001']
+    startDate: '2026-11-05',
+    endDate: '2026-11-16',
+    description: 'National cultural integration camp representing Rajasthan Directorate.',
+    anoIncharge: 'Capt. Institutional ANO Incharge'
   }
 ];
 
 export const INITIAL_EVENTS: EventItem[] = [
   {
-    id: 'evt-1',
-    title: '78th Independence Day Flag Hoisting & Guard of Honour',
-    category: 'Independence Day',
+    id: 'evt-001',
+    title: 'Swachh Bharat Abhiyan & Tree Plantation Drive',
+    category: 'Social Service',
     eventDate: '2026-08-15',
-    location: 'College Main Parade Ground',
-    description: 'Official ceremonial Guard of Honour presented to the Principal / Chief Guest by 16 Raj BN NCC Cadets.',
-    coverImageUrl: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80',
-    participantsCount: 54
+    location: 'College Campus & Highway Surroundings',
+    description: 'Annual Independence Day cleanliness and 500 sapling plantation drive organized by 16 Raj BN NCC cadets.'
   },
   {
-    id: 'evt-2',
-    title: 'Annual Blood Donation & Community Health Drive',
+    id: 'evt-002',
+    title: 'Voluntary Blood Donation Camp',
     category: 'Blood Donation',
-    eventDate: '2026-09-12',
-    location: 'College Auditorium & District Blood Bank',
-    description: 'Social service initiative organized by NCC unit resulting in 110+ voluntary blood units donated.',
-    coverImageUrl: 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=800&q=80',
-    participantsCount: 42
+    eventDate: '2026-09-05',
+    location: 'Government Hospital Barmer',
+    description: 'Blood donation drive resulting in 75 units donated by 16 Raj BN NCC cadets.'
   }
 ];
 
 export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
   {
-    id: 'anc-1',
-    title: 'Urgent: Drill Practice Schedule for Upcoming Battalion Inspection',
-    content: 'All 1st, 2nd, and 3rd Year Cadets must report to the Parade Ground at 06:30 AM sharp in full Ceremonial Uniform with polished boots and berets.',
+    id: 'anc-001',
+    title: 'CATC-X Camp Selection Trials Announcement',
+    content: 'Selection trials for CATC-X Jodhpur will take place on Saturday at 06:30 AM on the Parade Ground. Attendance mandatory for 1st & 2nd Year cadets.',
     priority: 'HIGH',
-    publishDate: '2026-10-01',
-    expiryDate: '2026-10-10',
+    publishDate: '2026-09-18',
     targetRole: 'ALL',
     isActive: true,
-    createdBy: 'Capt. Institutional ANO'
+    createdBy: 'ANO Office'
   },
   {
-    id: 'anc-2',
-    title: 'Selection Trials for Republic Day Camp (RDC-2027)',
-    content: 'Shortlisting trials for RDC squad drill, firing, and cultural events will take place on Saturday. Eligible 2nd Year cadets report to ANO office.',
+    id: 'anc-002',
+    title: 'Uniform Inspection & Badge Distribution',
+    content: 'All 2nd Year cadets must report in full ceremonial uniform for quarterly ANO inspection.',
     priority: 'NORMAL',
-    publishDate: '2026-09-25',
+    publishDate: '2026-09-15',
     targetRole: 'CADET',
     isActive: true,
     createdBy: 'ANO Office'
@@ -294,82 +230,89 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
 ];
 
 export const INITIAL_ALBUMS: Album[] = [
-  { id: 'alb-1', title: 'Ceremonial Parade & Guard of Honour', category: 'Events', coverImageUrl: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=600&q=80', isPublic: true },
-  { id: 'alb-2', title: 'CATC Camp Training & Firing Deck', category: 'Camps', coverImageUrl: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80', isPublic: true }
+  {
+    id: 'alb-001',
+    title: 'Parade Drill & Weapon Training 2026',
+    category: 'Training',
+    description: 'Cadet drill sessions and weapon training practice on college parade ground.',
+    isPublic: true
+  },
+  {
+    id: 'alb-002',
+    title: 'Independence Day Celebrations 2026',
+    category: 'Events',
+    description: 'Ceremonial parade, flag hoisting, and guard of honour.',
+    isPublic: true
+  }
 ];
 
 export const INITIAL_MEDIA: MediaItem[] = [
   {
-    id: 'med-1',
-    albumId: 'alb-1',
-    title: 'Guard of Honour Inspection',
+    id: 'med-001',
+    albumId: 'alb-001',
+    title: 'Cadet Squad Drill Practice',
     mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=1200&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=400&q=80',
-    caption: 'Cadets presenting Guard of Honour to Chief Guest during institutional ceremony [Placeholder]',
-    tags: 'Parade, Independence Day, Guard of Honour',
+    url: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=300&q=80',
+    caption: '16 Raj BN NCC cadets practicing squad drill formation.',
     isPublic: true,
     photographer: 'NCC Media Team',
-    uploadedAt: '2026-08-15'
+    uploadedAt: '2026-09-15T10:00:00Z'
   },
   {
-    id: 'med-2',
-    albumId: 'alb-2',
-    title: 'Drill Session at Parade Ground',
+    id: 'med-002',
+    albumId: 'alb-002',
+    title: 'Guard of Honour Independence Day',
     mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80',
-    caption: 'Squad drill training under instruction of Permanent Staff [Placeholder]',
-    tags: 'Drill, Training, Camp',
+    url: 'https://images.unsplash.com/photo-1579912437766-798725895782?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1579912437766-798725895782?auto=format&fit=crop&w=300&q=80',
+    caption: '16 Raj BN NCC Guard of Honour contingent.',
     isPublic: true,
-    photographer: 'ANO Office',
-    uploadedAt: '2026-09-10'
+    photographer: 'College Photographer',
+    uploadedAt: '2026-08-15T09:00:00Z'
   }
 ];
 
 export const INITIAL_ALUMNI: AlumniRecord[] = [
   {
-    id: 'alm-1',
-    fullName: 'Ex-SUO Alumni Cadet [Placeholder]',
+    id: 'alm-001',
+    fullName: 'Ex-SUO Institutional Alumnus',
     batchSession: '2022-25',
-    rank: 'Senior Under Officer',
-    majorAchievements: 'RDC Cadet 2024, Governors Award [Placeholder]',
-    currentProfession: 'Indian Armed Forces / Public Services [Configurable]',
-    photographUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-    memories: 'The discipline and leadership learned at 16 Raj BN NCC shaped my character.'
+    rank: 'SUO',
+    majorAchievements: 'Gold Medal Firing CATC & Republic Day Contingent Leader',
+    currentProfession: 'Lieutenant, Indian Army (Commissioned via CDS)',
+    contactOptIn: true,
+    memories: '16 Raj BN NCC gave me the discipline, leadership, and determination to clear SSB.'
   }
 ];
 
 export const INITIAL_ACHIEVEMENTS: Achievement[] = [
   {
-    id: 'ach-1',
-    title: 'Best Unit Trophy — Group HQ Inspection 2025',
+    id: 'ach-001',
+    title: 'Best Battalion Contingent Banner 2025',
     category: 'Institutional',
-    achievementDate: '2025-12-15',
-    description: 'Awarded 1st place in overall unit administration, parade turnout, and training standards across Rajasthan Group.',
-    imageUrl: 'https://images.unsplash.com/photo-1579912437766-798725895782?auto=format&fit=crop&w=800&q=80'
+    achievementDate: '2025-12-10',
+    description: 'Awarded Best College Unit Contingent banner at Group HQ level.'
   }
 ];
 
 export const INITIAL_DOCUMENTS: DocumentRecord[] = [
   {
-    id: 'doc-1',
+    id: 'doc-001',
     title: 'NCC Enrolment Form & Medical Fitness Certificate Format',
     category: 'Form',
     documentUrl: '#',
     fileSize: '450 KB',
     accessRole: 'PUBLIC',
-    uploadedBy: 'ANO Office',
-    createdAt: '2026-07-15'
+    uploadedBy: 'ANO Office'
   },
   {
-    id: 'doc-2',
-    title: 'Official NCC Cadet Handbook & Drill Manual 2026',
-    category: 'Training Material',
+    id: 'doc-002',
+    title: 'Annual Training Calendar & Camp Schedule 2026-27',
+    category: 'Circular',
     documentUrl: '#',
-    fileSize: '3.2 MB',
+    fileSize: '1.2 MB',
     accessRole: 'CADET',
-    uploadedBy: 'ANO Office',
-    createdAt: '2026-08-01'
+    uploadedBy: 'ANO Office'
   }
 ];
