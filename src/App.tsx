@@ -67,7 +67,7 @@ export const AppContent: React.FC = () => {
           setMobileMenuOpen={setMobileMenuOpen}
         />
         
-        <main className="max-w-7xl mx-auto px-4 pt-6">
+        <main className="max-w-7xl mx-auto px-4 md:px-8 pt-8 md:pt-10">
           {renderActiveTab()}
         </main>
       </div>

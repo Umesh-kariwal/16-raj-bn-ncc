@@ -57,8 +57,8 @@ export const Navigation: React.FC<NavigationProps> = ({
     <>
       {/* Desktop Main Institutional Navigation Bar */}
       <nav className="bg-slate-900 border-b border-slate-800 hidden md:block no-print">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex space-x-1 overflow-x-auto py-1.5">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex space-x-1.5 overflow-x-auto py-2">
             {visibleItems.map(item => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -66,12 +66,12 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleSelectTab(item.id)}
-                  className={`flex items-center space-x-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-all whitespace-nowrap min-h-[38px] ${
+                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap min-h-[40px] ${
                     isActive 
-                      ? 'bg-amber-500 text-slate-950 font-bold shadow' 
+                      ? 'bg-amber-500 text-slate-950 font-bold shadow-md' 
                       : item.highlight 
                         ? 'bg-stone-800 text-amber-300 border border-stone-700 hover:bg-stone-700' 
-                        : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                   }`}
                 >
                   <Icon className="w-4 h-4" />

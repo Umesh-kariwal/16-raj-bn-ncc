@@ -156,7 +156,7 @@ export const CadetsPage: React.FC = () => {
                   </div>
                   
                   {/* Privileged Contact Attributes (Redacted for Public) */}
-                  {isInstructorOrAdmin && (
+                  {isInstructorOrAdmin ? (
                     <>
                       <div>
                         <span className="text-slate-500 block">Blood Group:</span>
@@ -170,6 +170,11 @@ export const CadetsPage: React.FC = () => {
                         <span className="text-emerald-700 font-bold">{cadet.overallAttendancePercentage ?? 90}%</span>
                       </div>
                     </>
+                  ) : (
+                    <div className="col-span-2 text-[10px] text-amber-800 bg-amber-50 border border-amber-200 p-1.5 rounded flex items-center space-x-1 font-semibold">
+                      <ShieldCheck className="w-3 h-3 text-amber-700 flex-shrink-0" />
+                      <span>Contact Info Redacted for Public Privacy</span>
+                    </div>
                   )}
                 </div>
 
