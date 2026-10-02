@@ -32,20 +32,13 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         <div className="flex items-center space-x-4">
-          {/* Online/Offline PWA Status */}
-          <div className="flex items-center space-x-1.5 text-xs font-medium">
-            {isOnline ? (
-              <span className="inline-flex items-center text-emerald-400 font-semibold bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-800/60 text-[11px]">
-                <Wifi className="w-3 h-3 mr-1 text-emerald-400" />
-                <span>ONLINE</span>
-              </span>
-            ) : (
-              <span className="inline-flex items-center text-amber-300 bg-amber-950/90 px-2.5 py-0.5 rounded-full border border-amber-700 text-[11px]">
-                <WifiOff className="w-3 h-3 mr-1 animate-pulse" />
-                <span>OFFLINE {pendingSyncCount > 0 ? `(${pendingSyncCount} Syncing)` : ''}</span>
-              </span>
-            )}
-          </div>
+          {/* Offline PWA Notice (Only shown if internet is lost) */}
+          {!isOnline && (
+            <span className="inline-flex items-center text-amber-300 bg-amber-950/90 px-2.5 py-0.5 rounded-full border border-amber-700 text-[11px] font-medium">
+              <WifiOff className="w-3 h-3 mr-1 animate-pulse" />
+              <span>OFFLINE {pendingSyncCount > 0 ? `(${pendingSyncCount} Syncing)` : ''}</span>
+            </span>
+          )}
 
           {/* Role Switcher Pill Bar */}
           <div className="hidden lg:flex items-center space-x-1 bg-slate-950/80 p-1 rounded-lg border border-slate-800">
