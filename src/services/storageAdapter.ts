@@ -84,7 +84,7 @@ class StorageAdapter {
       localStorage.removeItem(STORAGE_KEYS.CAMPS);
     }
     const rawCadets = localStorage.getItem(STORAGE_KEYS.CADETS);
-    if (rawCadets && (rawCadets.includes('Cadet 001 [DEMO]') || !rawCadets.includes('"currentYearLevel":"2nd Year"') || rawCadets.includes('demo-cdt-065'))) {
+    if (rawCadets && (!rawCadets.includes('SAMANDRA SINGH') || !rawCadets.includes('TEMP-NCC-0001'))) {
       localStorage.removeItem(STORAGE_KEYS.CADETS);
     }
     const rawCamps = localStorage.getItem(STORAGE_KEYS.CAMPS);
@@ -162,16 +162,132 @@ class StorageAdapter {
   public getCadets(): Cadet[] {
     return this.get(STORAGE_KEYS.CADETS, INITIAL_CADETS);
   }
+
   public saveCadet(cadet: Cadet): void {
     const cadets = this.getCadets();
     const index = cadets.findIndex(c => c.id === cadet.id);
+    const now = new Date().toISOString();
+    
+    // Auto detect if regiment number is temporary
+    const isTemp = cadet.regimentalNo.toUpperCase().startsWith('TEMP-NCC');
+    const updatedCadet: Cadet = {
+      ...cadet,
+      isTemporaryRegimentNumber: isTemp,
+      updatedAt: now
+    };
+
     if (index >= 0) {
-      cadets[index] = cadet;
+      cadets[index] = updatedCadet;
     } else {
-      cadets.unshift(cadet);
+      updatedCadet.createdAt = updatedCadet.createdAt || now;
+      cadets.unshift(updatedCadet);
     }
     this.set(STORAGE_KEYS.CADETS, cadets);
-    this.logSystemAction('System Admin', index >= 0 ? 'UPDATE_CADET' : 'CREATE_CADET', 'Cadet', cadet.id, { regimentalNo: cadet.regimentalNo });
+    this.logSystemAction('System Admin', index >= 0 ? 'UPDATE_CADET' : 'CREATE_CADET', 'Cadet', cadet.id, { 
+      fullName: cadet.fullName, 
+      regimentalNo: cadet.regimentalNo,
+      isTemporary: isTemp
+    });
+  }
+
+  public updateCadet(cadetId: string, updates: Partial<Cadet>): Cadet | null {
+    const cadets = this.getCadets();
+    const index = cadets.findIndex(c => c.id === cadetId);
+    if (index === -1) return null;
+
+    const existing = cadets[index];
+    const now = new Date().toISOString();
+
+    const regNo = updates.regimentalNo !== undefined ? updates.regimentalNo : existing.regimentalNo;
+    const isTemp = regNo.toUpperCase().startsWith('TEMP-NCC');
+
+    const updated: Cadet = {
+      ...existing,
+      ...updates,
+      regimentalNo: regNo,
+      isTemporaryRegimentNumber: isTemp,
+      updatedAt: now
+    };
+
+    cadets[index] = updated;
+    this.set(STORAGE_KEYS.CADETS, cadets);
+    
+    this.logSystemAction('System Admin', 'UPDATE_CADET', 'Cadet', cadetId, { 
+      previousRegNo: existing.regimentalNo, 
+      newRegNo: regNo,
+      wasTemporary: existing.isTemporaryRegimentNumber,
+      isNowTemporary: isTemp
+    });
+
+    return updated;
+  }
+
+  public deleteCadet(cadetId: string): void {
+    const cadets = this.getCadets();
+    const target = cadets.find(c => c.id === cadetId);
+    const filtered = cadets.filter(c => c.id !== cadetId);
+    this.set(STORAGE_KEYS.CADETS, filtered);
+    if (target) {
+      this.logSystemAction('System Admin', 'DELETE_CADET', 'Cadet', cadetId, { 
+        fullName: target.fullName, 
+        regimentalNo: target.regimentalNo 
+      });
+    }
+  }
+
+  public importCadets(rawImportList: Partial<Cadet>[]): { added: number, skipped: number } {
+    const cadets = this.getCadets();
+    let added = 0;
+    let skipped = 0;
+    const now = new Date().toISOString();
+
+    rawImportList.forEach((item, index) => {
+      if (!item.fullName || !item.fullName.trim()) {
+        skipped++;
+        return;
+      }
+
+      const cleanName = item.fullName.trim();
+      const regNo = item.regimentalNo ? item.regimentalNo.trim() : `TEMP-NCC-${(cadets.length + added + 1).toString().padStart(4, '0')}`;
+      const isTemp = regNo.toUpperCase().startsWith('TEMP-NCC');
+
+      // Check for existing duplicate regimentalNo or exact normalized name
+      const duplicateReg = cadets.find(c => c.regimentalNo.toUpperCase() === regNo.toUpperCase());
+      const duplicateName = cadets.find(c => c.fullName.toUpperCase() === cleanName.toUpperCase() && c.currentYearLevel === (item.currentYearLevel || '1st Year'));
+
+      if (duplicateReg || duplicateName) {
+        skipped++;
+        return;
+      }
+
+      const newCadet: Cadet = {
+        id: `cdt-imp-${Date.now()}-${index}`,
+        fullName: cleanName,
+        regimentalNo: regNo,
+        rank: item.rank || 'Cadet',
+        company: item.company || 'A Coy',
+        bloodGroup: item.bloodGroup || 'B+',
+        joiningYear: item.joiningYear || 2026,
+        currentYearLevel: item.currentYearLevel || '1st Year',
+        status: item.status || 'Active',
+        division: item.division || (regNo.includes('SW') ? 'SW' : 'SD'),
+        isTemporaryRegimentNumber: isTemp,
+        contactNo: item.contactNo || '',
+        email: item.email || '',
+        createdAt: now,
+        updatedAt: now
+      };
+
+      cadets.unshift(newCadet);
+      added++;
+    });
+
+    if (added > 0) {
+      this.set(STORAGE_KEYS.CADETS, cadets);
+      this.logSystemAction('System Admin', 'IMPORT_CADETS', 'Cadet', `count:${added}`, { added, skipped });
+    }
+
+    return { added, skipped };
   }
 
   public promoteCadets(cadetIds: string[], targetYear: '2nd Year' | '3rd Year' | 'Alumni'): void {

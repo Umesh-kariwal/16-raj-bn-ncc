@@ -139,7 +139,14 @@ export const CadetsPage: React.FC = () => {
                       <span className="text-slate-500 text-[11px] font-semibold">{cadet.currentYearLevel}</span>
                     </div>
                     <h3 className="font-bold text-slate-900 text-sm line-clamp-1">{cadet.fullName}</h3>
-                    <div className="text-amber-800 font-mono text-xs font-bold">{cadet.regimentalNo}</div>
+                    <div className="text-amber-800 font-mono text-xs font-bold flex items-center space-x-1.5 flex-wrap">
+                      <span>{cadet.regimentalNo}</span>
+                      {(cadet.isTemporaryRegimentNumber || cadet.regimentalNo.toUpperCase().startsWith('TEMP-NCC')) && (
+                        <span className="bg-amber-600 text-white text-[9px] font-sans font-extrabold px-1.5 py-0.2 rounded uppercase">
+                          TEMPORARY
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
 

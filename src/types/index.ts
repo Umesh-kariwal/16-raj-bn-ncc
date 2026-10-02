@@ -77,7 +77,7 @@ export interface Cadet {
   id: string;
   fullName: string;
   regimentalNo: string;
-  rank: 'SUO' | 'JUO' | 'CQMS' | 'Sgt' | 'Cpl' | 'L/Cpl' | 'Cadet';
+  rank: 'SUO' | 'JUO' | 'CQMS' | 'Sgt' | 'Cpl' | 'L/Cpl' | 'Cadet' | string;
   company: string;
   bloodGroup: string;
   joiningYear: number;
@@ -88,6 +88,16 @@ export interface Cadet {
   email?: string;
   campsAttendedCount?: number;
   overallAttendancePercentage?: number;
+  
+  // Extended Cadet Management Fields
+  isTemporaryRegimentNumber?: boolean;
+  division?: 'SD' | 'SW' | 'JD' | 'JW' | string;
+  fatherName?: string;
+  dateOfEnrollment?: string;
+  dateOfBirth?: string;
+  address?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface ClassSession {

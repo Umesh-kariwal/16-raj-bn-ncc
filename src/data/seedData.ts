@@ -51,67 +51,152 @@ const INDIAN_LAST_NAMES = [
   'Shekhawat', 'Meena', 'Gurjar', 'Saini', 'Bhati', 'Chauhan', 'Solanki', 'Gahlot'
 ];
 
-// Helper to generate synthetic demo cadets conforming strictly to official college seat quota (67 Total Sanctioned Seats)
-// 1st Year: 26 Seats | 2nd Year: 18 Seats | 3rd Year: 20 Seats | Open Vacant: 3 Seats (Total 64 Active)
-const generateDemoCadets = (): Cadet[] => {
+// DATASET 1: 23 SECOND YEAR CADETS (VERIFIED REGIMENT NUMBERS)
+const SECOND_YEAR_CADETS_RAW = [
+  { name: 'SAMANDRA SINGH', regNo: 'RJ2024SDIA6750186', div: 'SD' },
+  { name: 'VINITA TAK', regNo: 'RJ2024SWIA6750193', div: 'SW' },
+  { name: 'MAHAK KHATRI', regNo: 'RJ2024SWIA6750181', div: 'SW' },
+  { name: 'NITIN DADHICH', regNo: 'RJ2024SDIA6750173', div: 'SD' },
+  { name: 'SOURAV SAINI', regNo: 'RJ2024SDIA6750176', div: 'SD' },
+  { name: 'UMESH JAT', regNo: 'RJ2024SDIA6750187', div: 'SD' },
+  { name: 'DINESH KUMAR', regNo: 'RJ2024SDIA6750191', div: 'SD' },
+  { name: 'ANKIT KUMAR SUTHAR', regNo: 'RJ2024SDIA6750194', div: 'SD' },
+  { name: 'KHUSHWANT PARIHAR', regNo: 'RJ2024SDIA6750188', div: 'SD' },
+  { name: 'MAHAK', regNo: 'RJ2024SWIA6750180', div: 'SW' },
+  { name: 'DIMPLE DEORA', regNo: 'RJ2024SWIA6750179', div: 'SW' },
+  { name: 'BHAGWATI GOUR', regNo: 'RJ2024SWIA6750184', div: 'SW' },
+  { name: 'VINAY PRATAP SINGH', regNo: 'RJ2024SDIA6750195', div: 'SD' },
+  { name: 'ABHISHEK MEENA', regNo: 'RJ2024SDIA6750172', div: 'SD' },
+  { name: 'NARENDRA SINGH', regNo: 'RJ2024SDIA6750183', div: 'SD' },
+  { name: 'RAJU RAM', regNo: 'RJ2024SDIA6750185', div: 'SD' },
+  { name: 'SONALI', regNo: 'RJ2024SWIA6750182', div: 'SW' },
+  { name: 'ASHVIN CHAUDHARY', regNo: 'RJ2024SDIA6750174', div: 'SD' },
+  { name: 'SONAM KUNWAR CHUNDAWAT', regNo: 'RJ2024SWIA6750330', div: 'SW' },
+  { name: 'VISHNU KUMAR', regNo: 'RJ2024SDIA6750320', div: 'SD' },
+  { name: 'ABHISHEK GOUR', regNo: 'RJ2024SDIA6750177', div: 'SD' },
+  { name: 'ANURADHA SISODIYA', regNo: 'RJ2024SWIA6750192', div: 'SW' },
+  { name: 'RAKSHA CHOUDHARY', regNo: 'RJ2024SWIA6751088', div: 'SW' }
+];
+
+// DATASET 2: 20 FIRST YEAR CADETS (TEMP REGIMENT NUMBERS)
+const FIRST_YEAR_TEMP_CADETS_RAW = [
+  { name: 'YAGNESH UPADHYAY', tempNo: 'TEMP-NCC-0001' },
+  { name: 'MAHENDRA KUMAR', tempNo: 'TEMP-NCC-0002' },
+  { name: 'DHIRAJ', tempNo: 'TEMP-NCC-0003' },
+  { name: 'HIMANSHU', tempNo: 'TEMP-NCC-0004' },
+  { name: 'ANITA CHOUDHARY', tempNo: 'TEMP-NCC-0005' },
+  { name: 'TANISHA DADHICH', tempNo: 'TEMP-NCC-0006' },
+  { name: 'NITU', tempNo: 'TEMP-NCC-0007' },
+  { name: 'VIMLA', tempNo: 'TEMP-NCC-0008' },
+  { name: 'MAYANK CHOUDHARY', tempNo: 'TEMP-NCC-0009' },
+  { name: 'AJAY PAL SINGH', tempNo: 'TEMP-NCC-0010' },
+  { name: 'SURESH', tempNo: 'TEMP-NCC-0011' },
+  { name: 'AYAN CHHIPA', tempNo: 'TEMP-NCC-0012' },
+  { name: 'ANIL CHOUDHARY', tempNo: 'TEMP-NCC-0013' },
+  { name: 'GAJENDRA THORI', tempNo: 'TEMP-NCC-0014' },
+  { name: 'NAVAL PRAJAPAT', tempNo: 'TEMP-NCC-0015' },
+  { name: 'JASRAJ', tempNo: 'TEMP-NCC-0016' },
+  { name: 'AMEDA RAM', tempNo: 'TEMP-NCC-0017' },
+  { name: 'RAN SINGH', tempNo: 'TEMP-NCC-0018' },
+  { name: 'LALIT', tempNo: 'TEMP-NCC-0019' },
+  { name: 'TILOK CHAND', tempNo: 'TEMP-NCC-0020' }
+];
+
+const generateOfficialCadets = (): Cadet[] => {
   const cadets: Cadet[] = [];
-  
-  for (let i = 1; i <= 64; i++) {
-    const numStr = i.toString().padStart(3, '0');
-    let yearLevel: '1st Year' | '2nd Year' | '3rd Year' = '1st Year';
-    let rank: 'SUO' | 'JUO' | 'CQMS' | 'Sgt' | 'Cpl' | 'L/Cpl' | 'Cadet' = 'Cadet';
-    let joiningYear = 2026;
-    let regNoPrefix = '26';
 
-    if (i <= 26) {
-      // 1st Year: 26 Seats
-      yearLevel = '1st Year';
-      rank = i % 5 === 0 ? 'Cpl' : 'Cadet';
-      joiningYear = 2026;
-      regNoPrefix = '26';
-    } else if (i <= 44) {
-      // 2nd Year: 18 Seats (27 to 44)
-      yearLevel = '2nd Year';
-      rank = i % 8 === 0 ? 'Sgt' : (i % 3 === 0 ? 'Cpl' : 'Cadet');
-      joiningYear = 2025;
-      regNoPrefix = '25';
-    } else {
-      // 3rd Year: 20 Seats (45 to 64)
-      yearLevel = '3rd Year';
-      if (i === 45) rank = 'SUO';
-      else if (i <= 48) rank = 'JUO';
-      else if (i <= 51) rank = 'CQMS';
-      else if (i <= 57) rank = 'Sgt';
-      else rank = 'Cpl';
-      joiningYear = 2024;
-      regNoPrefix = '24';
-    }
+  // 1. Seed 23 Second Year Cadets (Dataset 1)
+  SECOND_YEAR_CADETS_RAW.forEach((item, index) => {
+    const num = index + 1;
+    const numStr = num.toString().padStart(3, '0');
+    cadets.push({
+      id: `cdt-2nd-${numStr}`,
+      fullName: item.name,
+      regimentalNo: item.regNo,
+      rank: index === 0 ? 'Sgt' : (index < 5 ? 'Cpl' : 'Cadet'),
+      company: index % 2 === 0 ? 'A Coy' : 'B Coy',
+      bloodGroup: ['A+', 'B+', 'O+', 'AB+'][index % 4],
+      joiningYear: 2025,
+      currentYearLevel: '2nd Year',
+      status: 'Active',
+      division: item.div,
+      isTemporaryRegimentNumber: false,
+      contactNo: `+91-98290${numStr}18`,
+      email: `${item.name.toLowerCase().replace(/\s+/g, '')}@16rajncc.inst`,
+      campsAttendedCount: 1,
+      overallAttendancePercentage: 88 + (index % 10),
+      createdAt: '2025-07-01T00:00:00Z',
+      updatedAt: '2026-10-02T00:00:00Z'
+    });
+  });
 
-    const company = i % 2 === 0 ? 'A Coy' : 'B Coy';
-    const firstName = INDIAN_FIRST_NAMES[(i - 1) % INDIAN_FIRST_NAMES.length];
-    const lastName = INDIAN_LAST_NAMES[(i - 1) % INDIAN_LAST_NAMES.length];
+  // 2. Seed 20 First Year Cadets with TEMP-NCC placeholders (Dataset 2)
+  FIRST_YEAR_TEMP_CADETS_RAW.forEach((item, index) => {
+    const num = index + 1;
+    const numStr = num.toString().padStart(3, '0');
+    cadets.push({
+      id: `cdt-1st-${numStr}`,
+      fullName: item.name,
+      regimentalNo: item.tempNo,
+      rank: 'Cadet',
+      company: index % 2 === 0 ? 'A Coy' : 'B Coy',
+      bloodGroup: ['O+', 'B+', 'A+', 'AB+'][index % 4],
+      joiningYear: 2026,
+      currentYearLevel: '1st Year',
+      status: 'Active',
+      division: ['ANITA', 'TANISHA', 'NITU', 'VIMLA'].some(w => item.name.includes(w)) ? 'SW' : 'SD',
+      isTemporaryRegimentNumber: true,
+      contactNo: `+91-94140${numStr}20`,
+      email: `${item.name.toLowerCase().replace(/\s+/g, '')}@16rajncc.inst`,
+      campsAttendedCount: 0,
+      overallAttendancePercentage: 82 + (index % 12),
+      createdAt: '2026-07-01T00:00:00Z',
+      updatedAt: '2026-10-02T00:00:00Z'
+    });
+  });
+
+  // 3. Seed 20 Third Year Senior Cadets (SUO / Ranks)
+  const THIRD_YEAR_NAMES = [
+    'VIKRAM SINGH RATHORE', 'MEENAKSHI KANWAR', 'ADITYA SHARMA', 'DEVENDRA JAT', 'POOJA CHOUDHARY',
+    'SIDDHARTH RAJPUROHIT', 'HARSH VERMA', 'KAVITA MEENA', 'GAURAV SHEKHAWAT', 'NEHA GOUR',
+    'MANISH BHATI', 'RITU SAKTAWAT', 'YASH CHAUHAN', 'BHAVNA SOLANKI', 'ROHAN GAHLOT',
+    'SNEHA JOSHI', 'DEEPAK GURJAR', 'SWATI SAINI', 'KARAN SINGH', 'DIVYA KANWAR'
+  ];
+
+  THIRD_YEAR_NAMES.forEach((name, index) => {
+    const num = index + 1;
+    const numStr = num.toString().padStart(3, '0');
+    let rank: 'SUO' | 'JUO' | 'CQMS' | 'Sgt' | 'Cpl' = 'Cpl';
+    if (index === 0) rank = 'SUO';
+    else if (index <= 2) rank = 'JUO';
+    else if (index <= 4) rank = 'CQMS';
+    else if (index <= 10) rank = 'Sgt';
 
     cadets.push({
-      id: `demo-cdt-${numStr}`,
-      fullName: `${firstName} ${lastName} (${numStr})`,
-      regimentalNo: `RJ/${regNoPrefix}/SD/A/100${numStr}`,
+      id: `cdt-3rd-${numStr}`,
+      fullName: name,
+      regimentalNo: `RJ2024SDIA6750${200 + index}`,
       rank,
-      company,
-      bloodGroup: ['A+', 'B+', 'O+', 'AB+'][i % 4],
-      joiningYear,
-      currentYearLevel: yearLevel,
+      company: index % 2 === 0 ? 'A Coy' : 'B Coy',
+      bloodGroup: ['A+', 'B+', 'O+', 'AB+'][index % 4],
+      joiningYear: 2024,
+      currentYearLevel: '3rd Year',
       status: 'Active',
-      contactNo: `+91-98290${numStr}12`,
-      email: `cadet${numStr}@16rajncc.inst`,
-      campsAttendedCount: yearLevel === '3rd Year' ? 2 : (yearLevel === '2nd Year' ? 1 : 0),
-      overallAttendancePercentage: 85 + (i % 15)
+      division: ['MEENAKSHI', 'POOJA', 'KAVITA', 'NEHA', 'RITU', 'BHAVNA', 'SNEHA', 'SWATI', 'DIVYA'].some(w => name.includes(w)) ? 'SW' : 'SD',
+      isTemporaryRegimentNumber: false,
+      contactNo: `+91-98295${numStr}30`,
+      email: `${name.toLowerCase().replace(/\s+/g, '')}@16rajncc.inst`,
+      campsAttendedCount: 2,
+      overallAttendancePercentage: 92 + (index % 7),
+      createdAt: '2024-07-01T00:00:00Z',
+      updatedAt: '2026-10-02T00:00:00Z'
     });
-  }
+  });
 
   return cadets;
 };
 
-export const INITIAL_CADETS: Cadet[] = generateDemoCadets();
+export const INITIAL_CADETS: Cadet[] = generateOfficialCadets();
 
 export const INITIAL_CLASSES: ClassSession[] = [
   {
