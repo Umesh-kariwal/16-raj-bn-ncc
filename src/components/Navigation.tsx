@@ -143,7 +143,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         <button
           onClick={() => handleSelectTab('home')}
           className={`flex flex-col items-center py-1 px-3 rounded-lg min-h-[44px] justify-center ${
-            activeTab === 'home' ? 'text-[#0a192f] font-bold' : 'text-slate-600'
+            activeTab === 'home' ? 'text-[#0C1E36] font-bold' : 'text-slate-600'
           }`}
         >
           <Home className="w-5 h-5" />
@@ -153,7 +153,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         <button
           onClick={() => handleSelectTab('cadets')}
           className={`flex flex-col items-center py-1 px-3 rounded-lg min-h-[44px] justify-center ${
-            activeTab === 'cadets' ? 'text-[#0a192f] font-bold' : 'text-slate-600'
+            activeTab === 'cadets' ? 'text-[#0C1E36] font-bold' : 'text-slate-600'
           }`}
         >
           <Users className="w-5 h-5" />
@@ -163,20 +163,20 @@ export const Navigation: React.FC<NavigationProps> = ({
         {/* Highlighted Attendance Button */}
         <button
           onClick={() => handleSelectTab('attendance')}
-          className={`flex flex-col items-center py-1 px-3 rounded-full border shadow min-h-[44px] justify-center ${
+          className={`flex flex-col items-center py-1 px-3 rounded-full border shadow min-h-[44px] justify-center transition-all ${
             activeTab === 'attendance'
-              ? 'bg-[#0a192f] text-white border-[#0a192f] font-bold'
-              : 'bg-amber-500 text-slate-950 border-amber-600 font-bold'
+              ? 'bg-[#8B0000] text-white border-[#FFD700] font-bold shadow-md'
+              : 'bg-[#0C1E36] text-[#FFD700] border-[#B89758]/60 font-bold shadow-xs'
           }`}
         >
-          <CheckSquare className="w-5 h-5" />
+          <CheckSquare className="w-5 h-5 text-[#FFD700]" />
           <span className="text-[10px] mt-0.5">Attendance</span>
         </button>
 
         <button
           onClick={() => handleSelectTab('camps')}
           className={`flex flex-col items-center py-1 px-3 rounded-lg min-h-[44px] justify-center ${
-            activeTab === 'camps' ? 'text-[#0a192f] font-bold' : 'text-slate-600'
+            activeTab === 'camps' ? 'text-[#0C1E36] font-bold' : 'text-slate-600'
           }`}
         >
           <Tent className="w-5 h-5" />
@@ -185,7 +185,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="flex flex-col items-center py-1 px-3 rounded-lg min-h-[44px] justify-center text-slate-600"
+          className="flex flex-col items-center py-1 px-3 rounded-lg min-h-[44px] justify-center text-slate-600 hover:text-[#0C1E36]"
         >
           <Menu className="w-5 h-5" />
           <span className="text-[10px] mt-0.5">More</span>
