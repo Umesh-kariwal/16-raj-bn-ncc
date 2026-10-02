@@ -6,6 +6,7 @@ import { INITIAL_DEMO_USERS } from '../data/seedData';
 interface AuthContextType {
   currentUser: User;
   activeRole: UserRole;
+  isAuthenticated: boolean;
   login: (email: string, password?: string) => Promise<boolean>;
   logout: () => void;
   switchRole: (role: UserRole) => void;
@@ -16,15 +17,27 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentUser, setCurrentUser] = useState<User>(() => {
-    const saved = localStorage.getItem('16raj_auth_user');
-    return saved ? JSON.parse(saved) : INITIAL_DEMO_USERS[0];
+    try {
+      const saved = localStorage.getItem('16raj_auth_user');
+      if (!saved || saved === 'null' || saved === 'undefined') return INITIAL_DEMO_USERS[0];
+      const parsed = JSON.parse(saved);
+      if (!parsed || typeof parsed !== 'object' || !parsed.role) return INITIAL_DEMO_USERS[0];
+      return parsed;
+    } catch (e) {
+      return INITIAL_DEMO_USERS[0];
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem('16raj_auth_user', JSON.stringify(currentUser));
+    try {
+      localStorage.setItem('16raj_auth_user', JSON.stringify(currentUser));
+    } catch (e) {
+      console.error('Failed to save auth state:', e);
+    }
   }, [currentUser]);
 
-  const activeRole = currentUser.role;
+  const activeRole = currentUser.role || 'PUBLIC';
+  const isAuthenticated = Boolean(currentUser && currentUser.role && currentUser.role !== 'PUBLIC');
 
   const login = async (email: string, password?: string): Promise<boolean> => {
     if (password) {
@@ -68,11 +81,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       'INSTRUCTOR': 2,
       'ADMIN': 3
     };
-    return roleHierarchy[activeRole] >= roleHierarchy[requiredRole];
+    return (roleHierarchy[activeRole] ?? 0) >= (roleHierarchy[requiredRole] ?? 0);
   };
 
   return (
-    <AuthContext.Provider value={{ currentUser, activeRole, login, logout, switchRole, hasPermission }}>
+    <AuthContext.Provider value={{ currentUser, activeRole, isAuthenticated, login, logout, switchRole, hasPermission }}>
       {children}
     </AuthContext.Provider>
   );

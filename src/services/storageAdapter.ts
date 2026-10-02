@@ -54,7 +54,9 @@ class StorageAdapter {
   private get<T>(key: string, defaultValue: T): T {
     try {
       const data = localStorage.getItem(key);
-      return data ? JSON.parse(data) : defaultValue;
+      if (!data || data === 'null' || data === 'undefined') return defaultValue;
+      const parsed = JSON.parse(data);
+      return parsed !== null && parsed !== undefined ? parsed : defaultValue;
     } catch (e) {
       console.error(`Storage read error for ${key}:`, e);
       return defaultValue;
