@@ -76,12 +76,16 @@ class StorageAdapter {
   }
 
   public initializeDefaults(): void {
-    // Check and purge stale/legacy mock photo cache (e.g. Obama or surgeon stock photos)
+    // Check and purge stale/legacy mock photo cache or generic cadet names
     const rawMedia = localStorage.getItem(STORAGE_KEYS.MEDIA);
     if (rawMedia && (rawMedia.includes('1541872703') || rawMedia.includes('1579912437766') || rawMedia.includes('1579684385127'))) {
       localStorage.removeItem(STORAGE_KEYS.MEDIA);
       localStorage.removeItem(STORAGE_KEYS.ALBUMS);
       localStorage.removeItem(STORAGE_KEYS.CAMPS);
+    }
+    const rawCadets = localStorage.getItem(STORAGE_KEYS.CADETS);
+    if (rawCadets && rawCadets.includes('Cadet 001 [DEMO]')) {
+      localStorage.removeItem(STORAGE_KEYS.CADETS);
     }
 
     if (!localStorage.getItem(STORAGE_KEYS.UNIT_CONFIG)) {

@@ -12,6 +12,7 @@ import {
 import { Cadet } from '../types';
 import { storageAdapter } from '../services/storageAdapter';
 import { useAuth } from '../context/AuthContext';
+import { CadetRankBadge } from '../components/CadetRankBadge';
 
 export const CadetsPage: React.FC = () => {
   const { hasPermission } = useAuth();
@@ -127,11 +128,9 @@ export const CadetsPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Cadet Header */}
+                {/* Cadet Header with Rank Badge */}
                 <div className="flex items-start space-x-3">
-                  <div className="w-11 h-11 rounded-full bg-[#0a192f] text-white flex items-center justify-center font-bold text-amber-400 text-base flex-shrink-0">
-                    {cadet.fullName.charAt(0)}
-                  </div>
+                  <CadetRankBadge rank={cadet.rank} />
                   <div className="space-y-0.5 pr-6">
                     <div className="flex items-center space-x-1.5">
                       <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold px-1.5 py-0.5 rounded">

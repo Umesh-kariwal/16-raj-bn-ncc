@@ -41,6 +41,17 @@ export const INITIAL_DEMO_USERS: User[] = [
 ];
 
 // Helper to generate synthetic demo cadets (Requirement 8)
+const INDIAN_FIRST_NAMES = [
+  'Vikram', 'Priya', 'Aditya', 'Meenakshi', 'Rahul', 'Ananya', 'Devendra', 'Kavita',
+  'Siddharth', 'Pooja', 'Harsh', 'Neha', 'Gaurav', 'Sunita', 'Manish', 'Ritu',
+  'Yash', 'Bhavna', 'Rohan', 'Sneha', 'Deepak', 'Swati', 'Karan', 'Divya', 'Suraj'
+];
+
+const INDIAN_LAST_NAMES = [
+  'Singh Rathore', 'Sharma', 'Choudhary', 'Kanwar', 'Verma', 'Jat', 'Joshi', 'Rajpurohit',
+  'Shekhawat', 'Meena', 'Gurjar', 'Saini', 'Bhati', 'Chauhan', 'Solanki', 'Gahlot'
+];
+
 const generateDemoCadets = (): Cadet[] => {
   const cadets: Cadet[] = [];
   
@@ -73,10 +84,12 @@ const generateDemoCadets = (): Cadet[] => {
     }
 
     const company = i % 2 === 0 ? 'A Coy' : 'B Coy';
+    const firstName = INDIAN_FIRST_NAMES[(i - 1) % INDIAN_FIRST_NAMES.length];
+    const lastName = INDIAN_LAST_NAMES[(i - 1) % INDIAN_LAST_NAMES.length];
 
     cadets.push({
       id: `demo-cdt-${numStr}`,
-      fullName: `Cadet ${numStr} [DEMO]`,
+      fullName: `${firstName} ${lastName} (${numStr})`,
       regimentalNo: `RJ/${regNoPrefix}/SD/A/100${numStr}`,
       rank,
       company,
