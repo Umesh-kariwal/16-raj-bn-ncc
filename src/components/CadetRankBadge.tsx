@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Star, Award, ChevronUp, Medkit, Zap } from 'lucide-react';
+import { Shield, Star, Award, ChevronUp, Zap } from 'lucide-react';
 
 interface CadetRankBadgeProps {
   rank: string;

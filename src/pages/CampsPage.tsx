@@ -83,7 +83,7 @@ export const CampsPage: React.FC = () => {
 
       {/* Category Filter Tabs */}
       <div className="flex overflow-x-auto space-x-2 bg-white p-2.5 rounded-2xl border border-slate-200 text-xs shadow-sm">
-        {['ALL', 'CATC', 'NIC', 'RDC', 'TSC', 'Army Attachment', 'Trekking'].map(cat => (
+        {['ALL', 'ATC', 'CATC', 'NIC', 'RDC', 'TSC', 'YEP', 'Army Attachment', 'Trekking'].map(cat => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}

@@ -323,6 +323,54 @@ export const INITIAL_CAMPS: Camp[] = [
       'Immense motivation and practical advantage in SSB Interviews'
     ],
     dailySchedule: '05:30 AM Army Battalion PT → 08:00 AM Unit Parade → 10:30 AM Tactical Battle Drill → 04:00 PM Weapon Simulator & Sports → 07:30 PM Officer Mess Briefing'
+  },
+  {
+    id: 'camp-007',
+    campName: 'Youth Exchange Programme (YEP Foreign Delegation)',
+    category: 'YEP',
+    location: 'United Kingdom, Russia, Singapore & Vietnam',
+    startDate: '2026-11-20',
+    endDate: '2026-12-05',
+    description: 'International diplomatic youth exchange camp representing India & DG NCC abroad across partner country military academies and youth organizations.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: 'DG NCC International Ambassador Commendation',
+    campLevel: 'Apex International Delegation Level',
+    syllabus: [
+      'Diplomatic Representation & Foreign Military Academy Visits',
+      'International Youth Leadership Seminars & Roundtables',
+      'Indian Cultural Heritage Presentations Abroad',
+      'Embassy Receptions & Cross-Nation Youth Exchange'
+    ],
+    benefits: [
+      'Highest international honor attainable by an Indian NCC Cadet',
+      'Direct Commendation Badge from Director General NCC',
+      'Supreme preference in Armed Forces Officer Selection (SSB) & Foreign Service'
+    ],
+    dailySchedule: '07:00 AM Embassy Briefing → 09:30 AM Foreign Academy Delegation Tour → 02:00 PM International Youth Roundtable → 07:00 PM Diplomatic Cultural Banquet'
+  },
+  {
+    id: 'camp-008',
+    campName: 'Annual Training Camp (ATC Unit Camp)',
+    category: 'ATC',
+    location: 'Barmer Battalion Ground & Garrison',
+    startDate: '2026-07-15',
+    endDate: '2026-07-24',
+    description: 'Fundamental 10-day battalion training camp establishing basic military discipline, rifle cleaning, squad drill turnout, and hygiene for 1st & 2nd Year cadets.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: 'Best Battalion Squad Drill Shield',
+    campLevel: 'Unit / Battalion Level',
+    syllabus: [
+      'Foundational Foot Drill & Turnout Inspection',
+      '.22 Rifle Stripping, Cleaning & Safety Drills',
+      'Basic First Aid, Camp Hygiene & Sanitation',
+      'Inter-Company Sports & Team Building'
+    ],
+    benefits: [
+      'Core foundational camp mandatory for 1st & 2nd Year Cadets',
+      'Fulfills annual 10-day camp criteria for Certificate "A" and "B" exams',
+      'Teaches fundamental military order, punctuality & camaraderie'
+    ],
+    dailySchedule: '05:30 AM Morning PT → 07:30 AM Squad Drill → 10:30 AM Weapon Theory → 04:00 PM Battalion Sports → 07:00 PM Roll Call & Night Briefing'
   }
 ];
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Shield, 
   Award, 
@@ -26,7 +26,8 @@ import {
   Briefcase,
   Layers,
   Zap,
-  Info
+  Info,
+  RotateCw
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
@@ -44,6 +45,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const cadets = storageAdapter.getCadets();
   const announcements = storageAdapter.getAnnouncements().filter(a => a.isActive);
   const camps = storageAdapter.getCamps();
+
+  // State for flipped Certificate cards
+  const [flippedCertIds, setFlippedCertIds] = useState<string[]>([]);
+
+  const toggleFlipCert = (certId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setFlippedCertIds(prev => 
+      prev.includes(certId) ? prev.filter(id => id !== certId) : [...prev, certId]
+    );
+  };
 
   const year1Count = cadets.filter(c => c.currentYearLevel === '1st Year').length;
   const year2Count = cadets.filter(c => c.currentYearLevel === '2nd Year').length;
@@ -130,7 +141,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. PROUD NCC LEGACY, CERTIFICATES & CAREER BENEFITS (MAJOR NEW SECTION) */}
+      {/* 2. PROUD NCC LEGACY, CERTIFICATES & CAREER BENEFITS WITH 3D FLIP CARDS */}
       <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-12 space-y-10 shadow-sm relative overflow-hidden">
         
         {/* Decorative Top Accent Line */}
@@ -143,120 +154,329 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <div className="inline-flex items-center space-x-2 bg-[#8B0000]/10 border border-[#8B0000]/30 px-3.5 py-1 rounded-full text-xs font-bold text-[#8B0000] uppercase font-serif">
             <Medal className="w-4 h-4 text-[#B89758]" />
-            <span>EXCELLENCE, DISCIPLINE & CAREER PRIVILEGES</span>
+            <span>INTERACTIVE 3D FLIP CARDS • EXCELLENCE & CAREER PRIVILEGES</span>
           </div>
           <h2 className="text-2xl md:text-4xl font-extrabold font-serif text-[#0C1E36] leading-snug">
             The Honor of NCC & Cadet Certificate Privileges
           </h2>
           <p className="text-xs md:text-sm text-slate-600 font-sans leading-relaxed">
-            In India, the National Cadet Corps (NCC) is renowned as a premier youth leadership organization. Earning NCC Certificates ('A', 'B', and 'C') opens unmatched career doors in the Indian Armed Forces, Paramilitary, Central Police, and Higher Education.
+            Click any certificate card to flip and view complete eligibility criteria, exam syllabus, and direct Armed Forces officer entry privileges.
           </p>
         </div>
 
-        {/* Certificate Hierarchy Grid ('A', 'B', 'C' Cards) */}
+        {/* Certificate 3D Flip Cards Grid ('A', 'B', 'C') */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          {/* Certificate 'A' */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs flex flex-col justify-between hover:border-[#B89758] transition-all">
-            <div className="space-y-3">
-              <div className="flex justify-between items-center border-b border-slate-200 pb-3">
-                <span className="text-xs font-bold font-serif text-slate-500 uppercase tracking-widest">Junior Division</span>
-                <span className="bg-slate-200 text-slate-800 font-serif font-extrabold text-xs px-2.5 py-1 rounded-md">
-                  GRADE 'A'
-                </span>
-              </div>
-              <h3 className="text-xl font-bold font-serif text-[#0C1E36]">NCC 'A' Certificate</h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-sans">
-                Awarded to Junior Division (JD/JW) cadets in schools (Class 8th to 10th) upon completing 2 years training and 1 annual camp.
-              </p>
+          {/* 1. Certificate 'A' Flip Card */}
+          <div 
+            className="group h-[480px] [perspective:1000px] cursor-pointer"
+            onClick={(e) => toggleFlipCert('cert-a', e)}
+          >
+            <div 
+              className={`relative h-full w-full rounded-2xl transition-all duration-700 [transform-style:preserve-3d] shadow-sm hover:shadow-md ${
+                flippedCertIds.includes('cert-a') ? '[transform:rotateY(180deg)]' : ''
+              }`}
+            >
+              {/* FRONT FACE */}
+              <div className="absolute inset-0 h-full w-full rounded-2xl bg-[#FAF9F6] border border-slate-200 [backface-visibility:hidden] p-6 flex flex-col justify-between overflow-hidden">
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center border-b border-slate-200 pb-3">
+                    <span className="text-xs font-bold font-serif text-slate-500 uppercase tracking-widest">Junior Division (JD/JW)</span>
+                    <span className="bg-slate-200 text-slate-800 font-serif font-extrabold text-xs px-2.5 py-1 rounded-md">
+                      GRADE 'A'
+                    </span>
+                  </div>
 
-              <div className="space-y-2 pt-2 border-t border-slate-200 text-xs text-slate-700">
-                <div className="flex items-start space-x-2">
-                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
-                  <span>Basic drill, physical fitness & first-aid training.</span>
+                  <h3 className="text-xl font-bold font-serif text-[#0C1E36]">NCC 'A' Certificate</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                    Awarded to Junior Division cadets in schools (Class 8th to 10th) upon completing 2 years of training and 1 annual camp.
+                  </p>
+
+                  <div className="space-y-2 pt-2 border-t border-slate-200 text-xs text-slate-700">
+                    <div className="flex items-start space-x-2">
+                      <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                      <span>Foundational foot drill, turnout & first-aid training.</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                      <span>Bonus weightage in school admissions & police cadet wings.</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-start space-x-2">
-                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
-                  <span>Bonus weightage in school admissions & police cadet wings.</span>
+
+                <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+                  <span className="text-[10px] text-slate-400 font-sans italic">Click to view exam syllabus & details</span>
+                  <button 
+                    onClick={(e) => toggleFlipCert('cert-a', e)}
+                    className="px-3 py-1.5 bg-[#0C1E36] text-[#FFD700] font-serif font-bold text-xs rounded-lg flex items-center space-x-1"
+                  >
+                    <span>Flip Details</span>
+                    <RotateCw className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-3 text-[11px] font-bold text-slate-500 uppercase tracking-wider font-serif">
-              Foundation Level
+              {/* BACK FACE */}
+              <div className="absolute inset-0 h-full w-full rounded-2xl bg-[#0C1E36] text-white border-2 border-[#B89758] [transform:rotateY(180deg)] [backface-visibility:hidden] p-6 flex flex-col justify-between overflow-y-auto">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center border-b border-slate-700 pb-2">
+                    <span className="font-bold font-serif text-xs text-[#FFD700] uppercase tracking-wider">
+                      CERTIFICATE 'A' DETAILS
+                    </span>
+                    <RotateCw className="w-4 h-4 text-[#FFD700]" />
+                  </div>
+
+                  <div className="space-y-1 text-xs">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Eligibility Criteria:</div>
+                    <p className="text-slate-300 text-[11px] font-sans">Minimum 75% parade attendance in JD/JW wing + 1 ATC/CATC Camp clearance.</p>
+                  </div>
+
+                  <div className="space-y-1 text-xs pt-1 border-t border-slate-700">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Exam Pattern:</div>
+                    <p className="text-slate-300 text-[11px] font-sans">Written Test (Drill, WT, Hygiene, Map Reading) + Practical Drill & .22 Firing.</p>
+                  </div>
+
+                  <div className="space-y-1 text-xs pt-1 border-t border-slate-700">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Career Advantages:</div>
+                    <ul className="space-y-1 text-slate-200 text-[11px]">
+                      <li className="flex items-start space-x-1">
+                        <Check className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span>Builds military foundation for College Senior Division 'B' & 'C' certs.</span>
+                      </li>
+                      <li className="flex items-start space-x-1">
+                        <Check className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span>Preference in Junior Police Cadet Corps & Sainik School admissions.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-700 flex justify-between items-center">
+                  <span className="text-[10px] text-slate-400 italic">Tap to return to overview</span>
+                  <button 
+                    onClick={(e) => toggleFlipCert('cert-a', e)}
+                    className="px-3 py-1.5 bg-[#8B0000] text-white font-serif font-bold text-xs rounded-lg border border-[#B89758]"
+                  >
+                    <span>Flip Back ↺</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Certificate 'B' */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs flex flex-col justify-between hover:border-[#B89758] transition-all">
-            <div className="space-y-3">
-              <div className="flex justify-between items-center border-b border-slate-200 pb-3">
-                <span className="text-xs font-bold font-serif text-[#0C1E36] uppercase tracking-widest">Senior Division</span>
-                <span className="bg-[#0C1E36] text-[#FFD700] font-serif font-extrabold text-xs px-2.5 py-1 rounded-md">
-                  GRADE 'B'
-                </span>
-              </div>
-              <h3 className="text-xl font-bold font-serif text-[#0C1E36]">NCC 'B' Certificate</h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-sans">
-                Earned in 1st & 2nd Year College by Senior Division (SD/SW) cadets after attending regular drill, weapon training, and 1 CATC Camp.
-              </p>
+          {/* 2. Certificate 'B' Flip Card */}
+          <div 
+            className="group h-[480px] [perspective:1000px] cursor-pointer"
+            onClick={(e) => toggleFlipCert('cert-b', e)}
+          >
+            <div 
+              className={`relative h-full w-full rounded-2xl transition-all duration-700 [transform-style:preserve-3d] shadow-sm hover:shadow-md ${
+                flippedCertIds.includes('cert-b') ? '[transform:rotateY(180deg)]' : ''
+              }`}
+            >
+              {/* FRONT FACE */}
+              <div className="absolute inset-0 h-full w-full rounded-2xl bg-[#FAF9F6] border border-slate-200 [backface-visibility:hidden] p-6 flex flex-col justify-between overflow-hidden">
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center border-b border-slate-200 pb-3">
+                    <span className="text-xs font-bold font-serif text-[#0C1E36] uppercase tracking-widest">Senior Division (SD/SW)</span>
+                    <span className="bg-[#0C1E36] text-[#FFD700] font-serif font-extrabold text-xs px-2.5 py-1 rounded-md">
+                      GRADE 'B'
+                    </span>
+                  </div>
 
-              <div className="space-y-2 pt-2 border-t border-slate-200 text-xs text-slate-700">
-                <div className="flex items-start space-x-2">
-                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
-                  <span>.22 rifle target marksmanship & map reading.</span>
+                  <h3 className="text-xl font-bold font-serif text-[#0C1E36]">NCC 'B' Certificate</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                    Earned in 1st & 2nd Year College by Senior Division (SD/SW) cadets after attending regular drill, weapon training, and 1 CATC Camp.
+                  </p>
+
+                  <div className="space-y-2 pt-2 border-t border-slate-200 text-xs text-slate-700">
+                    <div className="flex items-start space-x-2">
+                      <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                      <span>.22 rifle target range marksmanship & map reading.</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                      <span><strong>3% Bonus Marks</strong> in BSF, CRPF, CISF, SSB, ITBP & Police.</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-start space-x-2">
-                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
-                  <span><strong>3% Bonus Marks</strong> in BSF, CRPF, CISF, SSB, ITBP & Police recruitment.</span>
+
+                <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+                  <span className="text-[10px] text-slate-400 font-sans italic">Click to view exam syllabus & details</span>
+                  <button 
+                    onClick={(e) => toggleFlipCert('cert-b', e)}
+                    className="px-3 py-1.5 bg-[#0C1E36] text-[#FFD700] font-serif font-bold text-xs rounded-lg flex items-center space-x-1"
+                  >
+                    <span>Flip Details</span>
+                    <RotateCw className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-3 text-[11px] font-bold text-[#0C1E36] uppercase tracking-wider font-serif">
-              Intermediate Qualification
+              {/* BACK FACE */}
+              <div className="absolute inset-0 h-full w-full rounded-2xl bg-[#0C1E36] text-white border-2 border-[#B89758] [transform:rotateY(180deg)] [backface-visibility:hidden] p-6 flex flex-col justify-between overflow-y-auto">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center border-b border-slate-700 pb-2">
+                    <span className="font-bold font-serif text-xs text-[#FFD700] uppercase tracking-wider">
+                      CERTIFICATE 'B' DETAILS
+                    </span>
+                    <RotateCw className="w-4 h-4 text-[#FFD700]" />
+                  </div>
+
+                  <div className="space-y-1 text-xs">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Eligibility Criteria:</div>
+                    <p className="text-slate-300 text-[11px] font-sans">2nd Year College SD/SW Cadet with 75% parade attendance + 1 CATC/ATC Camp clearance.</p>
+                  </div>
+
+                  <div className="space-y-1 text-xs pt-1 border-t border-slate-700">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Exam Syllabus:</div>
+                    <p className="text-slate-300 text-[11px] font-sans">Written (Drill, WT, Map Reading, Leadership, FC/BC) + Practical (Turnout, Squad Drill, .22 Firing).</p>
+                  </div>
+
+                  <div className="space-y-1 text-xs pt-1 border-t border-slate-700">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Recruitment Privileges:</div>
+                    <ul className="space-y-1 text-slate-200 text-[11px]">
+                      <li className="flex items-start space-x-1">
+                        <Zap className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span><strong>3% Extra Bonus Marks</strong> in BSF, CRPF, CISF, SSB, ITBP & Police Constable/SI.</span>
+                      </li>
+                      <li className="flex items-start space-x-1">
+                        <Zap className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span>Prerequisite qualification required to appear for 'C' Certificate exam.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-700 flex justify-between items-center">
+                  <span className="text-[10px] text-slate-400 italic">Tap to return to overview</span>
+                  <button 
+                    onClick={(e) => toggleFlipCert('cert-b', e)}
+                    className="px-3 py-1.5 bg-[#8B0000] text-white font-serif font-bold text-xs rounded-lg border border-[#B89758]"
+                  >
+                    <span>Flip Back ↺</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Certificate 'C' - GOLD STANDARD */}
-          <div className="bg-[#0C1E36] text-white border-2 border-[#B89758] rounded-2xl p-6 space-y-4 shadow-lg flex flex-col justify-between relative">
-            <div className="absolute -top-3 -right-3 bg-[#8B0000] text-[#FFD700] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#FFD700] shadow-md flex items-center space-x-1">
-              <Star className="w-3 h-3 fill-[#FFD700]" />
-              <span>SUPREME PRIVILEGE</span>
-            </div>
+          {/* 3. Certificate 'C' Flip Card (GOLD STANDARD) */}
+          <div 
+            className="group h-[480px] [perspective:1000px] cursor-pointer"
+            onClick={(e) => toggleFlipCert('cert-c', e)}
+          >
+            <div 
+              className={`relative h-full w-full rounded-2xl transition-all duration-700 [transform-style:preserve-3d] shadow-lg hover:shadow-xl ${
+                flippedCertIds.includes('cert-c') ? '[transform:rotateY(180deg)]' : ''
+              }`}
+            >
+              {/* FRONT FACE */}
+              <div className="absolute inset-0 h-full w-full rounded-2xl bg-[#0C1E36] text-white border-2 border-[#B89758] [backface-visibility:hidden] p-6 flex flex-col justify-between overflow-hidden relative">
+                <div className="absolute -top-3 -right-3 bg-[#8B0000] text-[#FFD700] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#FFD700] shadow-md flex items-center space-x-1">
+                  <Star className="w-3 h-3 fill-[#FFD700]" />
+                  <span>SUPREME PRIVILEGE</span>
+                </div>
 
-            <div className="space-y-3">
-              <div className="flex justify-between items-center border-b border-slate-700 pb-3">
-                <span className="text-xs font-bold font-serif text-[#FFD700] uppercase tracking-widest">3rd Year Senior Division</span>
-                <span className="bg-[#8B0000] text-white font-serif font-extrabold text-xs px-2.5 py-1 rounded-md border border-[#B89758]">
-                  GOLD 'C'
-                </span>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center border-b border-slate-700 pb-3">
+                    <span className="text-xs font-bold font-serif text-[#FFD700] uppercase tracking-widest">3rd Year SD/SW Senior</span>
+                    <span className="bg-[#8B0000] text-white font-serif font-extrabold text-xs px-2.5 py-1 rounded-md border border-[#B89758]">
+                      GOLD 'C'
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold font-serif text-white">NCC 'C' Certificate</h3>
+                  <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                    The highest qualification in NCC. Awarded to 3rd-year college cadets with 75% parade attendance and CATC/RDC camp clearance.
+                  </p>
+
+                  <div className="space-y-2 pt-2 border-t border-slate-700 text-xs text-slate-200">
+                    <div className="flex items-start space-x-2">
+                      <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                      <span><strong>DIRECT SSB INTERVIEW (NO CDS WRITTEN EXAM)</strong> for Indian Army (OTA Chennai), Navy & Air Force.</span>
+                    </div>
+                    <div className="flex items-start space-x-2">
+                      <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                      <span><strong>20 Bonus Marks</strong> in Agnipath / Agniveer recruitment.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-700 flex items-center justify-between">
+                  <span className="text-[10px] text-slate-400 font-sans italic">Click to view SSB direct entry details</span>
+                  <button 
+                    onClick={(e) => toggleFlipCert('cert-c', e)}
+                    className="px-3 py-1.5 bg-[#8B0000] text-[#FFD700] font-serif font-bold text-xs rounded-lg flex items-center space-x-1 border border-[#B89758]"
+                  >
+                    <span>Flip Details</span>
+                    <RotateCw className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
-              <h3 className="text-xl font-bold font-serif text-white">NCC 'C' Certificate</h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-sans">
-                The highest qualification in NCC. Awarded to 3rd-year college cadets with 75% parade attendance and CATC/RDC camp clearance.
-              </p>
 
-              <div className="space-y-2 pt-2 border-t border-slate-700 text-xs text-slate-200">
-                <div className="flex items-start space-x-2">
-                  <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
-                  <span><strong>DIRECT SSB INTERVIEW (NO CDS WRITTEN EXAM)</strong> for Indian Army (OTA Chennai), Navy & Air Force.</span>
+              {/* BACK FACE */}
+              <div className="absolute inset-0 h-full w-full rounded-2xl bg-[#0C1E36] text-white border-2 border-[#FFD700] [transform:rotateY(180deg)] [backface-visibility:hidden] p-6 flex flex-col justify-between overflow-y-auto">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center border-b border-slate-700 pb-2">
+                    <span className="font-bold font-serif text-xs text-[#FFD700] uppercase tracking-wider flex items-center space-x-1">
+                      <Star className="w-3.5 h-3.5 fill-[#FFD700]" />
+                      <span>DIRECT SSB & OFFICER ENTRY</span>
+                    </span>
+                    <RotateCw className="w-4 h-4 text-[#FFD700]" />
+                  </div>
+
+                  <div className="space-y-1 text-xs">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Eligibility Criteria:</div>
+                    <p className="text-slate-300 text-[11px] font-sans">Passed 'B' Cert + 3rd Year College + 75% parade attendance + 1 CATC + 1 Special Camp (RDC/TSC/NIC/YEP/AAC).</p>
+                  </div>
+
+                  <div className="space-y-1 text-xs pt-1 border-t border-slate-700">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Direct Officer SSB Entry:</div>
+                    <ul className="space-y-1 text-slate-200 text-[11px]">
+                      <li className="flex items-start space-x-1">
+                        <Zap className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span><strong>NO CDS WRITTEN EXAM NEEDED:</strong> Direct SSB Interview call letter for Indian Army (OTA Chennai) - NCC Special Entry Scheme.</span>
+                      </li>
+                      <li className="flex items-start space-x-1">
+                        <Zap className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span>Direct SSB Interview for Indian Navy & Air Force Flying Branch.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-1 text-xs pt-1 border-t border-slate-700">
+                    <div className="font-serif font-bold text-[#B89758] uppercase text-[11px]">Recruitment & PSU Benefits:</div>
+                    <ul className="space-y-1 text-slate-200 text-[11px]">
+                      <li className="flex items-start space-x-1">
+                        <Check className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span><strong>20 Bonus Marks</strong> in Agniveer Army, Navy & Air Force.</span>
+                      </li>
+                      <li className="flex items-start space-x-1">
+                        <Check className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span><strong>5% Extra Marks</strong> in UPSC CAPF Assistant Commandant.</span>
+                      </li>
+                      <li className="flex items-start space-x-1">
+                        <Check className="w-3 h-3 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <span>Priority reservation in Rajasthan Police & Central PSUs.</span>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
-                <div className="flex items-start space-x-2">
-                  <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
-                  <span><strong>20 Bonus Marks</strong> in Agnipath / Agniveer recruitment.</span>
-                </div>
-                <div className="flex items-start space-x-2">
-                  <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
-                  <span><strong>5% Extra Marks</strong> in UPSC CAPF Assistant Commandant exam.</span>
+
+                <div className="pt-3 border-t border-slate-700 flex justify-between items-center">
+                  <span className="text-[10px] text-slate-400 italic">Tap to return to overview</span>
+                  <button 
+                    onClick={(e) => toggleFlipCert('cert-c', e)}
+                    className="px-3 py-1.5 bg-[#8B0000] text-white font-serif font-bold text-xs rounded-lg border border-[#B89758]"
+                  >
+                    <span>Flip Back ↺</span>
+                  </button>
                 </div>
               </div>
-            </div>
-
-            <div className="pt-3 text-[11px] font-bold text-[#FFD700] uppercase tracking-wider font-serif border-t border-slate-700">
-              Gold Standard Officer Direct Entry
             </div>
           </div>
+
         </div>
 
         {/* Exclusive Benefits Grid */}
@@ -321,10 +541,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-4 p-5 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="relative aspect-video rounded-xl bg-gradient-to-br from-[#0C1E36] to-slate-900 border border-[#B89758]/50 p-6 flex flex-col justify-between text-white overflow-hidden">
-                {/* SVG Drill Contingent Illustration */}
                 <div className="flex items-center justify-between">
                   <NCCLogo size="sm" />
-                  <span className="text-[10px] font-mono font-bold bg-[#8B0000] text-white px-2 py-0.5 rounded border border-[#B89758]/40">
+                  <span className="text-[10px] font-mono font-bold bg-[#8B0000] text-white px-2.5 py-0.5 rounded border border-[#B89758]/40">
                     PARADE DRILL
                   </span>
                 </div>

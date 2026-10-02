@@ -24,9 +24,11 @@ export type SyncStatus = 'SYNCED' | 'PENDING' | 'FAILED';
 
 export type CampCategory = 
   | 'CATC' 
+  | 'ATC'
   | 'NIC' 
   | 'RDC' 
   | 'TSC' 
+  | 'YEP'
   | 'Army Attachment' 
   | 'Trekking' 
   | 'Shooting' 
