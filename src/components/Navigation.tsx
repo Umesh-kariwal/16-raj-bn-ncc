@@ -12,6 +12,7 @@ import {
   FileText, 
   Settings, 
   X,
+  Menu,
   ChevronRight
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
