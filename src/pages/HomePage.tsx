@@ -154,7 +154,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <div className="inline-flex items-center space-x-2 bg-[#8B0000]/10 border border-[#8B0000]/30 px-3.5 py-1 rounded-full text-xs font-bold text-[#8B0000] uppercase font-serif">
             <Medal className="w-4 h-4 text-[#B89758]" />
-            <span>INTERACTIVE 3D FLIP CARDS • EXCELLENCE & CAREER PRIVILEGES</span>
+            <span>CERTIFICATE QUALIFICATIONS & CAREER BENEFITS</span>
           </div>
           <h2 className="text-2xl md:text-4xl font-extrabold font-serif text-[#0C1E36] leading-snug">
             The Honor of NCC & Cadet Certificate Privileges

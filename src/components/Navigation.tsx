@@ -35,6 +35,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   const navItems = [
     { id: 'home', label: 'Home', icon: Home, minRole: 'PUBLIC' as const },
     { id: 'about', label: 'About NCC', icon: Info, minRole: 'PUBLIC' as const },
+    { id: 'armoury', label: 'Armoury & Kit', icon: Shield, minRole: 'PUBLIC' as const },
     { id: 'cadets', label: 'Cadets', icon: Users, minRole: 'PUBLIC' as const },
     { id: 'attendance', label: 'Attendance', icon: CheckSquare, minRole: 'CADET' as const, highlight: true },
     { id: 'camps', label: 'Camps', icon: Tent, minRole: 'PUBLIC' as const },

@@ -67,7 +67,7 @@ export const CampsPage: React.FC = () => {
         <div>
           <div className="flex items-center space-x-2 text-[#8B0000] font-bold text-xs uppercase tracking-wider font-serif">
             <Tent className="w-4 h-4 text-[#B89758]" />
-            <span>INTERACTIVE FLIP CARDS • NATIONAL & ANNUAL CAMPS</span>
+            <span>NATIONAL & ANNUAL BATTALION CAMPS</span>
           </div>
           <h1 className="text-2xl font-bold text-[#0C1E36] font-serif">NCC Camp Expeditions Directory</h1>
           <p className="text-xs text-slate-500">Click any card to flip and view complete syllabus, SSB benefits, daily routine & cadet privileges.</p>

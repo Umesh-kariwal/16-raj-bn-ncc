@@ -8,6 +8,7 @@ import { LoginModal } from './components/LoginModal';
 
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
+import { ArmouryPage } from './pages/ArmouryPage';
 import { CadetsPage } from './pages/CadetsPage';
 import { AttendancePage } from './pages/AttendancePage';
 import { CampsPage } from './pages/CampsPage';
@@ -29,6 +30,8 @@ export const AppContent: React.FC = () => {
         return <HomePage onNavigate={(tab) => setActiveTab(tab)} />;
       case 'about':
         return <AboutPage />;
+      case 'armoury':
+        return <ArmouryPage />;
       case 'cadets':
         return <CadetsPage />;
       case 'attendance':
