@@ -25,7 +25,8 @@ import {
   Medal,
   Briefcase,
   Layers,
-  Zap
+  Zap,
+  Info
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
