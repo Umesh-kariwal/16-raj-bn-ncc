@@ -84,7 +84,7 @@ class StorageAdapter {
       localStorage.removeItem(STORAGE_KEYS.CAMPS);
     }
     const rawCadets = localStorage.getItem(STORAGE_KEYS.CADETS);
-    if (rawCadets && rawCadets.includes('Cadet 001 [DEMO]')) {
+    if (rawCadets && (rawCadets.includes('Cadet 001 [DEMO]') || !rawCadets.includes('"currentYearLevel":"2nd Year"') || rawCadets.includes('demo-cdt-065'))) {
       localStorage.removeItem(STORAGE_KEYS.CADETS);
     }
     const rawCamps = localStorage.getItem(STORAGE_KEYS.CAMPS);

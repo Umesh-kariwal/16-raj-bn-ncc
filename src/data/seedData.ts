@@ -52,11 +52,11 @@ const INDIAN_LAST_NAMES = [
 ];
 
 // Helper to generate synthetic demo cadets conforming strictly to official college seat quota (67 Total Sanctioned Seats)
-// 1st Year: 26 Seats | 2nd Year: 19 Seats | 3rd Year: 20 Seats | Open Vacant: 2 Seats (Total 65 Active)
+// 1st Year: 26 Seats | 2nd Year: 18 Seats | 3rd Year: 20 Seats | Open Vacant: 3 Seats (Total 64 Active)
 const generateDemoCadets = (): Cadet[] => {
   const cadets: Cadet[] = [];
   
-  for (let i = 1; i <= 65; i++) {
+  for (let i = 1; i <= 64; i++) {
     const numStr = i.toString().padStart(3, '0');
     let yearLevel: '1st Year' | '2nd Year' | '3rd Year' = '1st Year';
     let rank: 'SUO' | 'JUO' | 'CQMS' | 'Sgt' | 'Cpl' | 'L/Cpl' | 'Cadet' = 'Cadet';
@@ -69,19 +69,19 @@ const generateDemoCadets = (): Cadet[] => {
       rank = i % 5 === 0 ? 'Cpl' : 'Cadet';
       joiningYear = 2026;
       regNoPrefix = '26';
-    } else if (i <= 45) {
-      // 2nd Year: 19 Seats (27 to 45)
+    } else if (i <= 44) {
+      // 2nd Year: 18 Seats (27 to 44)
       yearLevel = '2nd Year';
       rank = i % 8 === 0 ? 'Sgt' : (i % 3 === 0 ? 'Cpl' : 'Cadet');
       joiningYear = 2025;
       regNoPrefix = '25';
     } else {
-      // 3rd Year: 20 Seats (46 to 65)
+      // 3rd Year: 20 Seats (45 to 64)
       yearLevel = '3rd Year';
-      if (i === 46) rank = 'SUO';
-      else if (i <= 49) rank = 'JUO';
-      else if (i <= 52) rank = 'CQMS';
-      else if (i <= 58) rank = 'Sgt';
+      if (i === 45) rank = 'SUO';
+      else if (i <= 48) rank = 'JUO';
+      else if (i <= 51) rank = 'CQMS';
+      else if (i <= 57) rank = 'Sgt';
       else rank = 'Cpl';
       joiningYear = 2024;
       regNoPrefix = '24';
@@ -144,8 +144,8 @@ export const INITIAL_CLASSES: ClassSession[] = [
     classDate: '2026-09-21',
     startTime: '07:30',
     durationHours: 2.0,
-    totalEnrolled: 19,
-    presentCount: 18,
+    totalEnrolled: 18,
+    presentCount: 17,
     absentCount: 1,
     leaveCount: 0,
     qrSessionCode: 'QR-2026-WT-2',
