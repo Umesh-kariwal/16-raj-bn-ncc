@@ -76,6 +76,14 @@ class StorageAdapter {
   }
 
   public initializeDefaults(): void {
+    // Check and purge stale/legacy mock photo cache (e.g. Obama or surgeon stock photos)
+    const rawMedia = localStorage.getItem(STORAGE_KEYS.MEDIA);
+    if (rawMedia && (rawMedia.includes('1541872703') || rawMedia.includes('1579912437766') || rawMedia.includes('1579684385127'))) {
+      localStorage.removeItem(STORAGE_KEYS.MEDIA);
+      localStorage.removeItem(STORAGE_KEYS.ALBUMS);
+      localStorage.removeItem(STORAGE_KEYS.CAMPS);
+    }
+
     if (!localStorage.getItem(STORAGE_KEYS.UNIT_CONFIG)) {
       this.set(STORAGE_KEYS.UNIT_CONFIG, INITIAL_UNIT_CONFIG);
     }

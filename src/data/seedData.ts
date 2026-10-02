@@ -41,7 +41,6 @@ export const INITIAL_DEMO_USERS: User[] = [
 ];
 
 // Helper to generate synthetic demo cadets (Requirement 8)
-// 1st Year: Cadet 001 - 030 | 2nd Year: Cadet 031 - 060 | 3rd Year: Cadet 061 - 090
 const generateDemoCadets = (): Cadet[] => {
   const cadets: Cadet[] = [];
   
@@ -184,6 +183,17 @@ export const INITIAL_CAMPS: Camp[] = [
     endDate: '2026-11-16',
     description: 'National cultural integration camp representing Rajasthan Directorate.',
     anoIncharge: 'Capt. Institutional ANO Incharge'
+  },
+  {
+    id: 'camp-003',
+    campName: 'Republic Day Camp (RDC-2026)',
+    category: 'RDC',
+    location: 'Garrison Parade Ground, New Delhi',
+    startDate: '2026-01-01',
+    endDate: '2026-01-29',
+    description: 'Prestigious national camp culminating in Prime Minister Banner and Rajpath Ceremonial Parade contingent marching.',
+    anoIncharge: 'Capt. Institutional ANO Incharge',
+    achievements: 'PM Banner Contingent Drill Shield'
   }
 ];
 
@@ -243,6 +253,13 @@ export const INITIAL_ALBUMS: Album[] = [
     category: 'Events',
     description: 'Ceremonial parade, flag hoisting, and guard of honour.',
     isPublic: true
+  },
+  {
+    id: 'alb-003',
+    title: 'Annual Training Camps (CATC & NIC)',
+    category: 'Camps',
+    description: 'Obstacle courses, rifle target range firing, and camp cultural events.',
+    isPublic: true
   }
 ];
 
@@ -252,8 +269,8 @@ export const INITIAL_MEDIA: MediaItem[] = [
     albumId: 'alb-001',
     title: 'Cadet Squad Drill Practice',
     mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=300&q=80',
+    url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80',
     caption: '16 Raj BN NCC cadets practicing squad drill formation.',
     isPublic: true,
     photographer: 'NCC Media Team',
@@ -264,12 +281,60 @@ export const INITIAL_MEDIA: MediaItem[] = [
     albumId: 'alb-002',
     title: 'Guard of Honour Independence Day',
     mediaType: 'IMAGE',
-    url: 'https://images.unsplash.com/photo-1579912437766-798725895782?auto=format&fit=crop&w=800&q=80',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1579912437766-798725895782?auto=format&fit=crop&w=300&q=80',
-    caption: '16 Raj BN NCC Guard of Honour contingent.',
+    url: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=400&q=80',
+    caption: '16 Raj BN NCC Guard of Honour contingent during Flag Hoisting.',
     isPublic: true,
     photographer: 'College Photographer',
     uploadedAt: '2026-08-15T09:00:00Z'
+  },
+  {
+    id: 'med-003',
+    albumId: 'alb-001',
+    title: '.22 Rifle Firing Target Range Practice',
+    mediaType: 'IMAGE',
+    url: 'https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=400&q=80',
+    caption: 'Cadet rifle firing practice at 25-yard target range.',
+    isPublic: true,
+    photographer: 'Range Officer',
+    uploadedAt: '2026-09-10T11:00:00Z'
+  },
+  {
+    id: 'med-004',
+    albumId: 'alb-003',
+    title: 'CATC Obstacle Course & Tactical Camp',
+    mediaType: 'IMAGE',
+    url: 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=400&q=80',
+    caption: '10-day CATC obstacle course training and tactical camp site.',
+    isPublic: true,
+    photographer: 'Camp Media Officer',
+    uploadedAt: '2026-07-20T14:00:00Z'
+  },
+  {
+    id: 'med-005',
+    albumId: 'alb-002',
+    title: 'Republic Day Ceremonial Marching Contingent',
+    mediaType: 'IMAGE',
+    url: 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=400&q=80',
+    caption: 'Marching contingent representing 16 Raj BN NCC on Republic Day.',
+    isPublic: true,
+    photographer: 'State PRO',
+    uploadedAt: '2026-01-26T10:00:00Z'
+  },
+  {
+    id: 'med-006',
+    albumId: 'alb-003',
+    title: 'Social Service Tree Plantation Drive',
+    mediaType: 'IMAGE',
+    url: 'https://images.unsplash.com/photo-1569012871812-f38ee64cd54c?auto=format&fit=crop&w=800&q=80',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1569012871812-f38ee64cd54c?auto=format&fit=crop&w=400&q=80',
+    caption: 'Cadets planting saplings during Swachh Bharat cleanliness drive.',
+    isPublic: true,
+    photographer: 'NCC Social Cell',
+    uploadedAt: '2026-08-16T12:00:00Z'
   }
 ];
 

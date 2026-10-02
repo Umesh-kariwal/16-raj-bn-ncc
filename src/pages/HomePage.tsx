@@ -16,7 +16,10 @@ import {
   GraduationCap,
   Sparkles,
   Flame,
-  ChevronRight
+  ChevronRight,
+  Camera,
+  MapPin,
+  Clock
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
@@ -34,7 +37,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const cadets = storageAdapter.getCadets();
   const announcements = storageAdapter.getAnnouncements().filter(a => a.isActive);
   const camps = storageAdapter.getCamps();
-  const events = storageAdapter.getEvents();
+  const mediaItems = storageAdapter.getMedia();
 
   const year1Count = cadets.filter(c => c.currentYearLevel === '1st Year').length;
   const year2Count = cadets.filter(c => c.currentYearLevel === '2nd Year').length;
@@ -42,10 +45,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const totalActive = year1Count + year2Count + year3Count;
 
   return (
-    <div className="space-y-12 md:space-y-20 animate-fade-in pb-16">
+    <div className="space-y-16 md:space-y-24 animate-fade-in pb-20">
       
       {/* 1. GRAND CINEMATIC HERO SECTION WITH HIGH-IMPACT GRADIENT & OVERLAY */}
-      <section className="relative min-h-[500px] md:min-h-[600px] rounded-2xl overflow-hidden shadow-2xl border border-[#B89758]/50 flex items-end">
+      <section className="relative min-h-[520px] md:min-h-[620px] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#B89758]/60 flex items-end">
         {/* Background Tricolor & Military Pride Image */}
         <div 
           className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105"
@@ -59,13 +62,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="absolute inset-0 bg-radial-at-c from-transparent via-[#0C1E36]/30 to-[#0C1E36]/90" />
 
         {/* Hero Content Box */}
-        <div className="relative z-10 p-6 md:p-14 max-w-4xl space-y-5 text-white">
+        <div className="relative z-10 p-6 md:p-14 max-w-4xl space-y-6 text-white">
           
           {/* Top Unit Insignia & Motto Strip */}
           <div className="flex flex-wrap items-center gap-3">
-            <NCCLogo size="sm" />
-            <div className="h-4 w-px bg-[#B89758]/60 hidden sm:block" />
-            <span className="text-xs md:text-sm font-serif font-bold text-[#FFD700] tracking-widest uppercase bg-[#8B0000]/80 px-3 py-1 rounded border border-[#B89758]/40">
+            <NCCLogo size="md" />
+            <div className="h-6 w-px bg-[#B89758]/60 hidden sm:block" />
+            <span className="text-xs md:text-sm font-serif font-bold text-[#FFD700] tracking-widest uppercase bg-[#8B0000]/90 px-3.5 py-1 rounded-md border border-[#B89758]/40 shadow-sm">
               16 RAJASTHAN BATTALION NCC
             </span>
           </div>
@@ -81,12 +84,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Official Motto Banner */}
-          <div className="bg-[#0C1E36]/90 border-l-4 border-[#B89758] p-4 rounded-r-lg max-w-2xl backdrop-blur-xs space-y-1 border-y border-r border-[#B89758]/30">
-            <p className="text-xs md:text-sm text-slate-100 font-serif italic font-bold">
+          <div className="bg-[#0C1E36]/95 border-l-4 border-[#B89758] p-4 rounded-r-xl max-w-2xl backdrop-blur-xs space-y-1.5 border-y border-r border-[#B89758]/30 shadow-md">
+            <p className="text-xs md:text-sm text-white font-serif italic font-bold">
               "Unity and Discipline • एकता और अनुशासन"
             </p>
             <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
-              Fostering patriotism, leadership, selfless devotion, and military excellence in the youth of Rajasthan.
+              Fostering patriotism, military leadership, physical endurance, and selfless devotion in college youth across Rajasthan.
             </p>
           </div>
 
@@ -94,7 +97,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
               onClick={() => onNavigate('cadets')}
-              className="px-6 py-3.5 bg-[#B89758] hover:bg-[#a38449] text-[#0C1E36] font-serif font-bold text-xs uppercase tracking-wider rounded-lg border border-[#FFD700] shadow-lg flex items-center space-x-2 transition-all hover:scale-105 min-h-[44px]"
+              className="px-6 py-3.5 bg-[#B89758] hover:bg-[#a38449] text-[#0C1E36] font-serif font-bold text-xs uppercase tracking-wider rounded-xl border border-[#FFD700] shadow-lg flex items-center space-x-2 transition-all hover:scale-105 min-h-[44px]"
             >
               <Shield className="w-4 h-4 text-[#0C1E36]" />
               <span>Explore Cadet Roster</span>
@@ -103,7 +106,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             <button
               onClick={() => onNavigate('about')}
-              className="px-6 py-3.5 bg-[#8B0000] hover:bg-[#700000] text-white font-serif font-bold text-xs uppercase tracking-wider rounded-lg border border-[#B89758]/60 shadow-lg flex items-center space-x-2 transition-all hover:scale-105 min-h-[44px]"
+              className="px-6 py-3.5 bg-[#8B0000] hover:bg-[#700000] text-white font-serif font-bold text-xs uppercase tracking-wider rounded-xl border border-[#B89758]/60 shadow-lg flex items-center space-x-2 transition-all hover:scale-105 min-h-[44px]"
             >
               <Award className="w-4 h-4 text-[#FFD700]" />
               <span>Unit Heritage & History</span>
@@ -121,8 +124,58 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. INSTITUTIONAL STATEMENT & DRILL SHOWCASE */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      {/* 2. HORIZONTAL PHOTO & MEDIA SHOWCASE CAROUSEL */}
+      <section className="space-y-4">
+        <div className="flex justify-between items-end border-b border-slate-200 pb-3">
+          <div>
+            <div className="flex items-center space-x-2 text-xs font-serif uppercase tracking-widest text-[#8B0000] font-bold">
+              <Camera className="w-4 h-4 text-[#B89758]" />
+              <span>VISUAL CHRONICLE & PHOTO GALLERY</span>
+            </div>
+            <h2 className="text-xl md:text-3xl font-bold font-serif text-[#0C1E36]">
+              Life in 16 Raj BN NCC
+            </h2>
+          </div>
+          <button 
+            onClick={() => onNavigate('gallery')}
+            className="text-xs font-bold font-serif text-[#8B0000] hover:text-[#0C1E36] flex items-center space-x-1"
+          >
+            <span>View All Gallery ({mediaItems.length}) →</span>
+          </button>
+        </div>
+
+        {/* Horizontal Scroll Gallery Container */}
+        <div className="flex space-x-4 overflow-x-auto pb-4 pt-1 snap-x scrollbar-thin scrollbar-thumb-[#B89758]">
+          {mediaItems.map(item => (
+            <div 
+              key={item.id} 
+              className="snap-start flex-shrink-0 w-72 md:w-80 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm group space-y-3"
+            >
+              <div className="relative aspect-video bg-slate-900 overflow-hidden">
+                <img 
+                  src={item.url} 
+                  alt={item.title} 
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-2.5 right-2.5 bg-[#0C1E36]/90 px-2 py-0.5 rounded text-[10px] font-bold text-[#FFD700] border border-[#B89758]/50">
+                  {item.mediaType}
+                </div>
+              </div>
+              <div className="p-4 space-y-1.5">
+                <h4 className="text-xs font-bold text-[#0C1E36] font-serif line-clamp-1">{item.title}</h4>
+                <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">{item.caption}</p>
+                <div className="text-[10px] text-[#8B0000] font-semibold pt-1 border-t border-slate-100">
+                  Photo by: {item.photographer || 'NCC Media Cell'}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. INSTITUTIONAL STATEMENT & MARCHING DRILL SHOWCASE */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-slate-200 rounded-2xl p-6 md:p-10 shadow-sm">
         
         {/* Left Editorial Narrative */}
         <div className="lg:col-span-7 space-y-5">
@@ -141,7 +194,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           {/* Key Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1">
+            <div className="p-4 bg-[#FAF9F6] border border-slate-200 rounded-xl shadow-xs space-y-1">
               <div className="text-xs font-bold font-serif text-[#0C1E36] flex items-center space-x-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#8B0000]" />
                 <span>Squad Drill & Ceremonials</span>
@@ -151,7 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </p>
             </div>
 
-            <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-1">
+            <div className="p-4 bg-[#FAF9F6] border border-slate-200 rounded-xl shadow-xs space-y-1">
               <div className="text-xs font-bold font-serif text-[#0C1E36] flex items-center space-x-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#8B0000]" />
                 <span>Marksmanship & Firing</span>
@@ -163,25 +216,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Right Photo Frame: Parade Drill */}
+        {/* Right Photo Frame: Authentic Marching Drill */}
         <div className="lg:col-span-5 relative">
-          <div className="bg-white border-2 border-[#B89758] p-3 rounded-2xl shadow-xl space-y-2">
+          <div className="bg-[#FAF9F6] border-2 border-[#B89758] p-3 rounded-2xl shadow-xl space-y-2">
             <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
               <img 
-                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1200&auto=format&fit=crop" 
-                alt="NCC Parade Contingent" 
+                src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" 
+                alt="16 Raj BN NCC Marching Drill Squad" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 text-white text-xs font-serif">
-                <span className="font-bold text-[#FFD700]">Parade Drill & Guard of Honour</span>
-                <p className="text-[10px] text-slate-300 font-sans">16 Raj BN NCC Cadets on College Ground</p>
+                <span className="font-bold text-[#FFD700]">Squad Parade & Marching Drill</span>
+                <p className="text-[10px] text-slate-300 font-sans">16 Raj BN NCC Senior Division Cadets</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. DEDICATED WEAPONS & TACTICAL TRAINING SHOWCASE */}
+      {/* 4. WEAPONS & TACTICAL EQUIPMENT TRAINING SHOWCASE */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 md:p-10 space-y-8 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
@@ -200,9 +253,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: 0.22 Rifle */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#0C1E36] text-[#FFD700] flex items-center justify-center font-bold">
-              <Target className="w-5 h-5" />
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
+            <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
+              <img 
+                src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=600&q=80" 
+                alt=".22 Rifle Target Firing" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-2 left-2 bg-[#8B0000] text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                MARKSMANSHIP
+              </div>
             </div>
             <h3 className="font-bold text-[#0C1E36] text-base font-serif">.22 Deluxe Sporting Rifle</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -214,9 +274,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Card 2: 7.62mm SLR */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#8B0000] text-[#FFD700] flex items-center justify-center font-bold">
-              <Shield className="w-5 h-5" />
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
+            <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
+              <img 
+                src="https://images.unsplash.com/photo-1563237023-b1e970e26d8e?auto=format&fit=crop&w=600&q=80" 
+                alt="7.62 SLR Tactical Rifle" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-2 left-2 bg-[#0C1E36] text-[#FFD700] text-[10px] font-bold px-2 py-0.5 rounded">
+                TACTICAL RIFLE
+              </div>
             </div>
             <h3 className="font-bold text-[#0C1E36] text-base font-serif">7.62mm Self-Loading Rifle (SLR)</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -228,9 +295,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Card 3: Map Reading & Compass */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#B89758] text-[#0C1E36] flex items-center justify-center font-bold">
-              <Compass className="w-5 h-5" />
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
+            <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
+              <img 
+                src="https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=600&q=80" 
+                alt="Map Reading & Field Compass" 
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-2 left-2 bg-[#B89758] text-[#0C1E36] text-[10px] font-bold px-2 py-0.5 rounded">
+                NAVIGATION
+              </div>
             </div>
             <h3 className="font-bold text-[#0C1E36] text-base font-serif">Map Reading & Compass Navigation</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -243,9 +317,67 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 4. HERITAGE & STRENGTH STATS */}
-      <section className="bg-[#0C1E36] text-white rounded-2xl p-8 md:p-12 space-y-8 border-2 border-[#B89758]/40 shadow-xl relative overflow-hidden">
-        {/* Subtle Background Badge */}
+      {/* 5. ANNUAL CAMPS & RDC SHOWCASE WITH EXACT PHOTOS */}
+      <section className="space-y-6">
+        <div className="flex justify-between items-end border-b border-slate-200 pb-3">
+          <div>
+            <div className="flex items-center space-x-2 text-xs font-serif uppercase tracking-widest text-[#8B0000] font-bold">
+              <Tent className="w-4 h-4 text-[#B89758]" />
+              <span>ANNUAL TRAINING CAMPS (CATC / NIC / RDC)</span>
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold font-serif text-[#0C1E36]">
+              Camp Expeditions & Training Camps
+            </h2>
+          </div>
+          <button 
+            onClick={() => onNavigate('camps')}
+            className="text-xs font-bold font-serif text-[#8B0000] hover:text-[#0C1E36] flex items-center space-x-1"
+          >
+            <span>View All Camps ({camps.length}) →</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {camps.map(cmp => (
+            <div key={cmp.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-3 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="relative aspect-video bg-slate-900">
+                  <img 
+                    src={
+                      cmp.category === 'CATC' 
+                        ? 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=600&q=80'
+                        : (cmp.category === 'RDC' 
+                          ? 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=600&q=80' 
+                          : 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=600&q=80')
+                    } 
+                    alt={cmp.campName} 
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-2 left-2 bg-[#8B0000] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">
+                    {cmp.category} CAMP
+                  </div>
+                </div>
+
+                <div className="px-5 space-y-2">
+                  <h3 className="font-bold text-[#0C1E36] text-base font-serif">{cmp.campName}</h3>
+                  <div className="flex items-center space-x-2 text-[11px] text-slate-500 font-medium">
+                    <MapPin className="w-3.5 h-3.5 text-[#B89758]" />
+                    <span>{cmp.location}</span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{cmp.description}</p>
+                </div>
+              </div>
+
+              <div className="px-5 pb-5 pt-2 border-t border-slate-100 text-[11px] text-[#8B0000] font-bold">
+                {cmp.achievements || `ANO: ${cmp.anoIncharge}`}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. HERITAGE & STRENGTH STATS */}
+      <section className="bg-[#0C1E36] text-white rounded-3xl p-8 md:p-12 space-y-8 border-2 border-[#B89758]/50 shadow-xl relative overflow-hidden">
         <div className="absolute right-4 bottom-4 opacity-10 pointer-events-none">
           <NCCLogo size="xl" />
         </div>
@@ -257,25 +389,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div className="p-4 bg-white/5 rounded-xl border border-white/10 space-y-1">
+          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
             <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{totalActive}</div>
             <div className="text-xs text-slate-300 font-bold uppercase">Total Enrolled Cadets</div>
             <p className="text-[10px] text-slate-400">Senior Division & Senior Wing</p>
           </div>
 
-          <div className="p-4 bg-white/5 rounded-xl border border-white/10 space-y-1">
+          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
             <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{year1Count}</div>
             <div className="text-xs text-slate-300 font-bold uppercase">1st Year Cadets</div>
             <p className="text-[10px] text-slate-400">Basic Drill & Theory Batch</p>
           </div>
 
-          <div className="p-4 bg-white/5 rounded-xl border border-white/10 space-y-1">
+          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
             <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{year2Count}</div>
             <div className="text-xs text-slate-300 font-bold uppercase">2nd Year Cadets</div>
             <p className="text-[10px] text-slate-400">B-Certificate Aspirants</p>
           </div>
 
-          <div className="p-4 bg-white/5 rounded-xl border border-white/10 space-y-1">
+          <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-1">
             <div className="text-3xl md:text-4xl font-bold text-[#FFD700] font-serif">{year3Count}</div>
             <div className="text-xs text-slate-300 font-bold uppercase">3rd Year Ranks</div>
             <p className="text-[10px] text-slate-400">SUO / JUO Senior Rank Holders</p>
@@ -283,7 +415,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 5. OFFICIAL NOTICES & BULLETINS */}
+      {/* 7. OFFICIAL NOTICES & BULLETINS */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
         <div className="flex justify-between items-center border-b border-slate-200 pb-4">
           <div className="flex items-center space-x-2">
@@ -300,7 +432,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {announcements.length > 0 ? (
             announcements.slice(0, 4).map(anc => (
-              <div key={anc.id} className="p-4 bg-[#FAF9F6] border-l-4 border-[#8B0000] rounded-r-lg space-y-2 border-y border-r border-slate-200">
+              <div key={anc.id} className="p-4 bg-[#FAF9F6] border-l-4 border-[#8B0000] rounded-r-xl space-y-2 border-y border-r border-slate-200">
                 <div className="flex justify-between items-center text-[11px] text-slate-500">
                   <span className="font-bold text-[#8B0000] uppercase tracking-wider">{anc.priority} PRIORITY</span>
                   <span className="font-mono text-slate-600">{anc.publishDate}</span>
@@ -318,11 +450,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 6. ARCHIVAL DIRECTORY NAVIGATION */}
+      {/* 8. ARCHIVAL DIRECTORY NAVIGATION */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <button 
           onClick={() => onNavigate('camps')}
-          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
+          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-2xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
         >
           <Tent className="w-6 h-6 text-[#FFD700] group-hover:scale-110 transition-transform" />
           <div>
@@ -333,7 +465,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         <button 
           onClick={() => onNavigate('gallery')}
-          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
+          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-2xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
         >
           <GalleryIcon className="w-6 h-6 text-[#FFD700] group-hover:scale-110 transition-transform" />
           <div>
@@ -344,7 +476,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         <button 
           onClick={() => onNavigate('achievements')}
-          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
+          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-2xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
         >
           <Award className="w-6 h-6 text-[#FFD700] group-hover:scale-110 transition-transform" />
           <div>
@@ -355,7 +487,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         <button 
           onClick={() => onNavigate('documents')}
-          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
+          className="p-5 bg-[#0C1E36] hover:bg-slate-900 text-white rounded-2xl border border-[#B89758]/50 text-left transition-all space-y-2 shadow-sm group"
         >
           <FileText className="w-6 h-6 text-[#FFD700] group-hover:scale-110 transition-transform" />
           <div>
