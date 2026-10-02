@@ -19,7 +19,13 @@ import {
   ChevronRight,
   Camera,
   MapPin,
-  Clock
+  Clock,
+  Star,
+  Check,
+  Medal,
+  Briefcase,
+  Layers,
+  Zap
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
@@ -37,7 +43,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const cadets = storageAdapter.getCadets();
   const announcements = storageAdapter.getAnnouncements().filter(a => a.isActive);
   const camps = storageAdapter.getCamps();
-  const mediaItems = storageAdapter.getMedia();
 
   const year1Count = cadets.filter(c => c.currentYearLevel === '1st Year').length;
   const year2Count = cadets.filter(c => c.currentYearLevel === '2nd Year').length;
@@ -49,7 +54,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       
       {/* 1. GRAND CINEMATIC HERO SECTION WITH HIGH-IMPACT GRADIENT & OVERLAY */}
       <section className="relative min-h-[520px] md:min-h-[620px] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#B89758]/60 flex items-end">
-        {/* Background Tricolor & Military Pride Image */}
+        {/* Background Tricolor & Military Pride Backdrop */}
         <div 
           className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105"
           style={{ 
@@ -124,259 +129,398 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. HORIZONTAL PHOTO & MEDIA SHOWCASE CAROUSEL */}
-      <section className="space-y-4">
+      {/* 2. PROUD NCC LEGACY, CERTIFICATES & CAREER BENEFITS (MAJOR NEW SECTION) */}
+      <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-12 space-y-10 shadow-sm relative overflow-hidden">
+        
+        {/* Decorative Top Accent Line */}
+        <div className="absolute top-0 left-0 right-0 h-1.5 flex">
+          <div className="w-1/3 h-full bg-[#B71C1C]" />
+          <div className="w-1/3 h-full bg-[#0C1E36]" />
+          <div className="w-1/3 h-full bg-[#0288D1]" />
+        </div>
+
+        <div className="text-center space-y-3 max-w-3xl mx-auto">
+          <div className="inline-flex items-center space-x-2 bg-[#8B0000]/10 border border-[#8B0000]/30 px-3.5 py-1 rounded-full text-xs font-bold text-[#8B0000] uppercase font-serif">
+            <Medal className="w-4 h-4 text-[#B89758]" />
+            <span>EXCELLENCE, DISCIPLINE & CAREER PRIVILEGES</span>
+          </div>
+          <h2 className="text-2xl md:text-4xl font-extrabold font-serif text-[#0C1E36] leading-snug">
+            The Honor of NCC & Cadet Certificate Privileges
+          </h2>
+          <p className="text-xs md:text-sm text-slate-600 font-sans leading-relaxed">
+            In India, the National Cadet Corps (NCC) is renowned as a premier youth leadership organization. Earning NCC Certificates ('A', 'B', and 'C') opens unmatched career doors in the Indian Armed Forces, Paramilitary, Central Police, and Higher Education.
+          </p>
+        </div>
+
+        {/* Certificate Hierarchy Grid ('A', 'B', 'C' Cards) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          {/* Certificate 'A' */}
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs flex flex-col justify-between hover:border-[#B89758] transition-all">
+            <div className="space-y-3">
+              <div className="flex justify-between items-center border-b border-slate-200 pb-3">
+                <span className="text-xs font-bold font-serif text-slate-500 uppercase tracking-widest">Junior Division</span>
+                <span className="bg-slate-200 text-slate-800 font-serif font-extrabold text-xs px-2.5 py-1 rounded-md">
+                  GRADE 'A'
+                </span>
+              </div>
+              <h3 className="text-xl font-bold font-serif text-[#0C1E36]">NCC 'A' Certificate</h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                Awarded to Junior Division (JD/JW) cadets in schools (Class 8th to 10th) upon completing 2 years training and 1 annual camp.
+              </p>
+
+              <div className="space-y-2 pt-2 border-t border-slate-200 text-xs text-slate-700">
+                <div className="flex items-start space-x-2">
+                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                  <span>Basic drill, physical fitness & first-aid training.</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                  <span>Bonus weightage in school admissions & police cadet wings.</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 text-[11px] font-bold text-slate-500 uppercase tracking-wider font-serif">
+              Foundation Level
+            </div>
+          </div>
+
+          {/* Certificate 'B' */}
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs flex flex-col justify-between hover:border-[#B89758] transition-all">
+            <div className="space-y-3">
+              <div className="flex justify-between items-center border-b border-slate-200 pb-3">
+                <span className="text-xs font-bold font-serif text-[#0C1E36] uppercase tracking-widest">Senior Division</span>
+                <span className="bg-[#0C1E36] text-[#FFD700] font-serif font-extrabold text-xs px-2.5 py-1 rounded-md">
+                  GRADE 'B'
+                </span>
+              </div>
+              <h3 className="text-xl font-bold font-serif text-[#0C1E36]">NCC 'B' Certificate</h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                Earned in 1st & 2nd Year College by Senior Division (SD/SW) cadets after attending regular drill, weapon training, and 1 CATC Camp.
+              </p>
+
+              <div className="space-y-2 pt-2 border-t border-slate-200 text-xs text-slate-700">
+                <div className="flex items-start space-x-2">
+                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                  <span>.22 rifle target marksmanship & map reading.</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <Check className="w-4 h-4 text-[#8B0000] flex-shrink-0 mt-0.5" />
+                  <span><strong>3% Bonus Marks</strong> in BSF, CRPF, CISF, SSB, ITBP & Police recruitment.</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 text-[11px] font-bold text-[#0C1E36] uppercase tracking-wider font-serif">
+              Intermediate Qualification
+            </div>
+          </div>
+
+          {/* Certificate 'C' - GOLD STANDARD */}
+          <div className="bg-[#0C1E36] text-white border-2 border-[#B89758] rounded-2xl p-6 space-y-4 shadow-lg flex flex-col justify-between relative">
+            <div className="absolute -top-3 -right-3 bg-[#8B0000] text-[#FFD700] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#FFD700] shadow-md flex items-center space-x-1">
+              <Star className="w-3 h-3 fill-[#FFD700]" />
+              <span>SUPREME PRIVILEGE</span>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex justify-between items-center border-b border-slate-700 pb-3">
+                <span className="text-xs font-bold font-serif text-[#FFD700] uppercase tracking-widest">3rd Year Senior Division</span>
+                <span className="bg-[#8B0000] text-white font-serif font-extrabold text-xs px-2.5 py-1 rounded-md border border-[#B89758]">
+                  GOLD 'C'
+                </span>
+              </div>
+              <h3 className="text-xl font-bold font-serif text-white">NCC 'C' Certificate</h3>
+              <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                The highest qualification in NCC. Awarded to 3rd-year college cadets with 75% parade attendance and CATC/RDC camp clearance.
+              </p>
+
+              <div className="space-y-2 pt-2 border-t border-slate-700 text-xs text-slate-200">
+                <div className="flex items-start space-x-2">
+                  <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                  <span><strong>DIRECT SSB INTERVIEW (NO CDS WRITTEN EXAM)</strong> for Indian Army (OTA Chennai), Navy & Air Force.</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                  <span><strong>20 Bonus Marks</strong> in Agnipath / Agniveer recruitment.</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <Zap className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                  <span><strong>5% Extra Marks</strong> in UPSC CAPF Assistant Commandant exam.</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 text-[11px] font-bold text-[#FFD700] uppercase tracking-wider font-serif border-t border-slate-700">
+              Gold Standard Officer Direct Entry
+            </div>
+          </div>
+        </div>
+
+        {/* Exclusive Benefits Grid */}
+        <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6">
+          <h3 className="text-lg md:text-xl font-bold font-serif text-[#0C1E36] border-b border-slate-200 pb-3 flex items-center space-x-2">
+            <Briefcase className="w-5 h-5 text-[#8B0000]" />
+            <span>Summary of Official Government & Armed Forces Privileges</span>
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-sans">
+            <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-1.5 shadow-xs">
+              <div className="font-bold text-[#0C1E36] text-sm font-serif flex items-center space-x-1.5">
+                <Shield className="w-4 h-4 text-[#8B0000]" />
+                <span>NCC Special Entry Scheme</span>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                'C' Certificate holders (Alpha/Beta grade) bypass the CDS written examination and directly appear for SSB Interviews for Indian Army OTA Chennai (50+ vacancies per course).
+              </p>
+            </div>
+
+            <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-1.5 shadow-xs">
+              <div className="font-bold text-[#0C1E36] text-sm font-serif flex items-center space-x-1.5">
+                <Award className="w-4 h-4 text-[#B89758]" />
+                <span>Paramilitary & Police Preference</span>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                Direct preference and bonus marks in BSF, CRPF, CISF, ITBP, RPF, and Rajasthan State Police constable & Sub-Inspector direct recruitments.
+              </p>
+            </div>
+
+            <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-1.5 shadow-xs">
+              <div className="font-bold text-[#0C1E36] text-sm font-serif flex items-center space-x-1.5">
+                <GraduationCap className="w-4 h-4 text-[#0C1E36]" />
+                <span>Academic Weightage & PSUs</span>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                5-10% grace weightage marks in University Master's degree admissions, plus priority hiring in Reliance Security, Defence PSUs, and HAL.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SENSIBLE CUSTOM VISUAL ARTWORK CAROUSEL FOR DRILL, FLAG & WEAPONS */}
+      <section className="space-y-6">
         <div className="flex justify-between items-end border-b border-slate-200 pb-3">
           <div>
             <div className="flex items-center space-x-2 text-xs font-serif uppercase tracking-widest text-[#8B0000] font-bold">
               <Camera className="w-4 h-4 text-[#B89758]" />
-              <span>VISUAL CHRONICLE & PHOTO GALLERY</span>
+              <span>AUTHENTIC MILITARY INSTRUCTION & VISUAL CHRONICLE</span>
             </div>
             <h2 className="text-xl md:text-3xl font-bold font-serif text-[#0C1E36]">
-              Life in 16 Raj BN NCC
+              16 Raj BN NCC Training Modules
             </h2>
           </div>
-          <button 
-            onClick={() => onNavigate('gallery')}
-            className="text-xs font-bold font-serif text-[#8B0000] hover:text-[#0C1E36] flex items-center space-x-1"
-          >
-            <span>View All Gallery ({mediaItems.length}) →</span>
-          </button>
         </div>
 
-        {/* Horizontal Scroll Gallery Container */}
-        <div className="flex space-x-4 overflow-x-auto pb-4 pt-1 snap-x scrollbar-thin scrollbar-thumb-[#B89758]">
-          {mediaItems.map(item => (
-            <div 
-              key={item.id} 
-              className="snap-start flex-shrink-0 w-72 md:w-80 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm group space-y-3"
-            >
-              <div className="relative aspect-video bg-slate-900 overflow-hidden">
-                <img 
-                  src={item.url} 
-                  alt={item.title} 
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute top-2.5 right-2.5 bg-[#0C1E36]/90 px-2 py-0.5 rounded text-[10px] font-bold text-[#FFD700] border border-[#B89758]/50">
-                  {item.mediaType}
+        {/* Custom Visual Cards Grid (Zero Unsplash ID Errors) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          {/* Card 1: Drill & Ceremonial Guard of Honour */}
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-4 p-5 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="relative aspect-video rounded-xl bg-gradient-to-br from-[#0C1E36] to-slate-900 border border-[#B89758]/50 p-6 flex flex-col justify-between text-white overflow-hidden">
+                {/* SVG Drill Contingent Illustration */}
+                <div className="flex items-center justify-between">
+                  <NCCLogo size="sm" />
+                  <span className="text-[10px] font-mono font-bold bg-[#8B0000] text-white px-2 py-0.5 rounded border border-[#B89758]/40">
+                    PARADE DRILL
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-lg font-bold font-serif text-[#FFD700]">Squad Drill & Ceremonials</div>
+                  <p className="text-[11px] text-slate-300 font-sans">16 Raj BN Cadet Marching Contingent</p>
+                </div>
+
+                <div className="text-[10px] font-mono text-slate-400">
+                  Cadet Turnout • Arms Drill • Guard of Honour
                 </div>
               </div>
-              <div className="p-4 space-y-1.5">
-                <h4 className="text-xs font-bold text-[#0C1E36] font-serif line-clamp-1">{item.title}</h4>
-                <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">{item.caption}</p>
-                <div className="text-[10px] text-[#8B0000] font-semibold pt-1 border-t border-slate-100">
-                  Photo by: {item.photographer || 'NCC Media Cell'}
-                </div>
+
+              <div className="space-y-1.5">
+                <h4 className="text-base font-bold text-[#0C1E36] font-serif">Ceremonial Foot & Arms Drill</h4>
+                <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                  Cadets master precision squad foot drill, turnout inspections, rifle salutes, and ceremonial Guard of Honour for national events.
+                </p>
               </div>
             </div>
-          ))}
+
+            <div className="pt-2 text-[11px] text-[#8B0000] font-bold border-t border-slate-100 font-serif">
+              Location: College Parade Ground
+            </div>
+          </div>
+
+          {/* Card 2: .22 Rifle Marksmanship & Range Firing */}
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-4 p-5 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="relative aspect-video rounded-xl bg-gradient-to-br from-[#8B0000] to-slate-950 border border-[#B89758]/50 p-6 flex flex-col justify-between text-white overflow-hidden">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-lg bg-[#0C1E36] flex items-center justify-center text-[#FFD700]">
+                    <Target className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-mono font-bold bg-[#B89758] text-[#0C1E36] px-2 py-0.5 rounded">
+                    25-YARD RANGE
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-lg font-bold font-serif text-[#FFD700]">.22 Deluxe Rifle Marksmanship</div>
+                  <p className="text-[11px] text-slate-200 font-sans">Holding, Aiming & Grouping Drill</p>
+                </div>
+
+                <div className="text-[10px] font-mono text-slate-300">
+                  Calibre: 0.22" • Target Ring Grouping
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <h4 className="text-base font-bold text-[#0C1E36] font-serif">Rifle Target Range Firing</h4>
+                <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                  Practical firing instruction under Range Officer supervision. Cadets practice prone position firing, sight alignment, and trigger press.
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-2 text-[11px] text-[#8B0000] font-bold border-t border-slate-100 font-serif">
+              Location: Battalion Armoury Firing Range
+            </div>
+          </div>
+
+          {/* Card 3: CATC & RDC Camps Training */}
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-4 p-5 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="relative aspect-video rounded-xl bg-gradient-to-br from-[#0C1E36] via-[#8B0000] to-slate-900 border border-[#B89758]/50 p-6 flex flex-col justify-between text-white overflow-hidden">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-lg bg-[#B89758] flex items-center justify-center text-[#0C1E36]">
+                    <Tent className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-mono font-bold bg-[#0C1E36] text-[#FFD700] px-2 py-0.5 rounded border border-[#B89758]/40">
+                    ANNUAL CAMPS
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-lg font-bold font-serif text-[#FFD700]">CATC & RDC Expeditions</div>
+                  <p className="text-[11px] text-slate-200 font-sans">10-Day Field & Cultural Camps</p>
+                </div>
+
+                <div className="text-[10px] font-mono text-slate-300">
+                  Obstacle Course • Map Reading • Night March
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <h4 className="text-base font-bold text-[#0C1E36] font-serif">Combined Annual Training Camps</h4>
+                <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                  Intensive 10-day military camp experience covering obstacle courses, tent pitching, compass navigation, and cultural events.
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-2 text-[11px] text-[#8B0000] font-bold border-t border-slate-100 font-serif">
+              Location: Jodhpur Military Station & Delhi Garrison
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. INSTITUTIONAL STATEMENT & MARCHING DRILL SHOWCASE */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-slate-200 rounded-2xl p-6 md:p-10 shadow-sm">
-        
-        {/* Left Editorial Narrative */}
-        <div className="lg:col-span-7 space-y-5">
-          <div className="flex items-center space-x-2 text-xs font-serif uppercase tracking-widest text-[#8B0000] font-bold">
-            <Flame className="w-4 h-4 text-[#B89758]" />
-            <span>COMMANDER'S MANDATE & INSTITUTIONAL VALUES</span>
-          </div>
-
-          <h2 className="text-2xl md:text-4xl font-bold font-serif text-[#0C1E36] leading-snug">
-            Shaping the Next Generation of Officers, Leaders & Citizens
-          </h2>
-
-          <p className="text-xs md:text-sm text-slate-700 leading-relaxed font-sans">
-            Under the command of <strong>16 Rajasthan Battalion NCC</strong> (Rajasthan Directorate), the NCC Unit at Government Engineering College Barmer stands as a symbol of rigorous discipline, physical endurance, and unwavering loyalty to the Nation.
-          </p>
-
-          {/* Key Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-4 bg-[#FAF9F6] border border-slate-200 rounded-xl shadow-xs space-y-1">
-              <div className="text-xs font-bold font-serif text-[#0C1E36] flex items-center space-x-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#8B0000]" />
-                <span>Squad Drill & Ceremonials</span>
-              </div>
-              <p className="text-[11px] text-slate-600">
-                Foot drill, arms drill, ceremonial Guard of Honour, and parade turnouts.
-              </p>
-            </div>
-
-            <div className="p-4 bg-[#FAF9F6] border border-slate-200 rounded-xl shadow-xs space-y-1">
-              <div className="text-xs font-bold font-serif text-[#0C1E36] flex items-center space-x-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#8B0000]" />
-                <span>Marksmanship & Firing</span>
-              </div>
-              <p className="text-[11px] text-slate-600">
-                0.22 Deluxe Rifle target shooting, holding position, and grouping.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Photo Frame: Authentic Marching Drill */}
-        <div className="lg:col-span-5 relative">
-          <div className="bg-[#FAF9F6] border-2 border-[#B89758] p-3 rounded-2xl shadow-xl space-y-2">
-            <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-              <img 
-                src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" 
-                alt="16 Raj BN NCC Marching Drill Squad" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 text-white text-xs font-serif">
-                <span className="font-bold text-[#FFD700]">Squad Parade & Marching Drill</span>
-                <p className="text-[10px] text-slate-300 font-sans">16 Raj BN NCC Senior Division Cadets</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. WEAPONS & TACTICAL EQUIPMENT TRAINING SHOWCASE */}
+      {/* 4. WEAPONS & TACTICAL EQUIPMENT TRAINING SPECIFICATIONS */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 md:p-10 space-y-8 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
             <div className="flex items-center space-x-2 text-xs font-serif uppercase tracking-widest text-[#8B0000] font-bold">
               <Target className="w-4 h-4 text-[#B89758]" />
-              <span>MILITARY INSTRUCTION & EQUIPMENT</span>
+              <span>MILITARY INSTRUCTION & EQUIPMENT SCHEMATIC</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-bold font-serif text-[#0C1E36]">
-              Weapons Training & Field Craft
+              Weapons Training Syllabus
             </h2>
           </div>
           <span className="text-xs bg-slate-100 text-[#0C1E36] font-bold px-3.5 py-1.5 rounded-lg border border-slate-300 font-mono">
-            Standard NCC Army Syllabus
+            Official DGNCC Army Wing Syllabus
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: 0.22 Rifle */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
-            <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-              <img 
-                src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=600&q=80" 
-                alt=".22 Rifle Target Firing" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute top-2 left-2 bg-[#8B0000] text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                MARKSMANSHIP
-              </div>
+          {/* Weapon 1 */}
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#0C1E36] text-[#FFD700] flex items-center justify-center font-bold">
+              <Target className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-[#0C1E36] text-base font-serif">.22 Deluxe Sporting Rifle</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="font-bold text-[#0C1E36] text-lg font-serif">.22 Deluxe Sporting Rifle</h3>
+            <p className="text-xs text-slate-600 leading-relaxed font-sans">
               Primary marksmanship training rifle. Cadets learn holding, aiming, trigger operation, and 25-yard range firing grouping.
             </p>
-            <div className="text-[10px] font-mono text-[#8B0000] font-bold pt-1 border-t border-slate-200">
-              Calibre: 0.22" • Effective Range: 25 Yards
+            <div className="space-y-1 text-[11px] font-mono text-slate-700 bg-white p-3 rounded-xl border border-slate-200">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Calibre:</span>
+                <span className="font-bold text-[#0C1E36]">0.22" (5.56 mm)</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Effective Range:</span>
+                <span className="font-bold text-[#0C1E36]">25 Yards (23 m)</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Muzzle Velocity:</span>
+                <span className="font-bold text-[#0C1E36]">270 m/s</span>
+              </div>
             </div>
           </div>
 
-          {/* Card 2: 7.62mm SLR */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
-            <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-              <img 
-                src="https://images.unsplash.com/photo-1563237023-b1e970e26d8e?auto=format&fit=crop&w=600&q=80" 
-                alt="7.62 SLR Tactical Rifle" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute top-2 left-2 bg-[#0C1E36] text-[#FFD700] text-[10px] font-bold px-2 py-0.5 rounded">
-                TACTICAL RIFLE
-              </div>
+          {/* Weapon 2 */}
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#8B0000] text-white flex items-center justify-center font-bold">
+              <Shield className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-[#0C1E36] text-base font-serif">7.62mm Self-Loading Rifle (SLR)</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="font-bold text-[#0C1E36] text-lg font-serif">7.62mm Self-Loading Rifle (SLR)</h3>
+            <p className="text-xs text-slate-600 leading-relaxed font-sans">
               Tactical rifle handling, stripping and assembling, loading/unloading drills, and ceremonial arms drill routines.
             </p>
-            <div className="text-[10px] font-mono text-[#8B0000] font-bold pt-1 border-t border-slate-200">
-              Weight: 4.4 kg • Magazine: 20 Rounds
+            <div className="space-y-1 text-[11px] font-mono text-slate-700 bg-white p-3 rounded-xl border border-slate-200">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Calibre:</span>
+                <span className="font-bold text-[#0C1E36]">7.62 mm NATO</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Magazine:</span>
+                <span className="font-bold text-[#0C1E36]">20 Rounds</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Effective Range:</span>
+                <span className="font-bold text-[#0C1E36]">300 Yards</span>
+              </div>
             </div>
           </div>
 
-          {/* Card 3: Map Reading & Compass */}
-          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
-            <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-              <img 
-                src="https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=600&q=80" 
-                alt="Map Reading & Field Compass" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute top-2 left-2 bg-[#B89758] text-[#0C1E36] text-[10px] font-bold px-2 py-0.5 rounded">
-                NAVIGATION
-              </div>
+          {/* Instrument 3 */}
+          <div className="bg-[#FAF9F6] border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#B89758] text-[#0C1E36] flex items-center justify-center font-bold">
+              <Compass className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-[#0C1E36] text-base font-serif">Map Reading & Compass Navigation</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="font-bold text-[#0C1E36] text-lg font-serif">Map Reading & Compass</h3>
+            <p className="text-xs text-slate-600 leading-relaxed font-sans">
               Prismatic compass usage, calculating grid bearings, terrain evaluation, night march navigation, and section formations.
             </p>
-            <div className="text-[10px] font-mono text-[#8B0000] font-bold pt-1 border-t border-slate-200">
-              Instrument: Liquid Prismatic Compass Mk III
+            <div className="space-y-1 text-[11px] font-mono text-slate-700 bg-white p-3 rounded-xl border border-slate-200">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Instrument:</span>
+                <span className="font-bold text-[#0C1E36]">Prismatic Compass Mk III</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Map Scale:</span>
+                <span className="font-bold text-[#0C1E36]">1:50,000 Topo Sheet</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Service:</span>
+                <span className="font-bold text-[#0C1E36]">Night March Navigation</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. ANNUAL CAMPS & RDC SHOWCASE WITH EXACT PHOTOS */}
-      <section className="space-y-6">
-        <div className="flex justify-between items-end border-b border-slate-200 pb-3">
-          <div>
-            <div className="flex items-center space-x-2 text-xs font-serif uppercase tracking-widest text-[#8B0000] font-bold">
-              <Tent className="w-4 h-4 text-[#B89758]" />
-              <span>ANNUAL TRAINING CAMPS (CATC / NIC / RDC)</span>
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold font-serif text-[#0C1E36]">
-              Camp Expeditions & Training Camps
-            </h2>
-          </div>
-          <button 
-            onClick={() => onNavigate('camps')}
-            className="text-xs font-bold font-serif text-[#8B0000] hover:text-[#0C1E36] flex items-center space-x-1"
-          >
-            <span>View All Camps ({camps.length}) →</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {camps.map(cmp => (
-            <div key={cmp.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm space-y-3 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="relative aspect-video bg-slate-900">
-                  <img 
-                    src={
-                      cmp.category === 'CATC' 
-                        ? 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=600&q=80'
-                        : (cmp.category === 'RDC' 
-                          ? 'https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=600&q=80' 
-                          : 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=600&q=80')
-                    } 
-                    alt={cmp.campName} 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-2 left-2 bg-[#8B0000] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">
-                    {cmp.category} CAMP
-                  </div>
-                </div>
-
-                <div className="px-5 space-y-2">
-                  <h3 className="font-bold text-[#0C1E36] text-base font-serif">{cmp.campName}</h3>
-                  <div className="flex items-center space-x-2 text-[11px] text-slate-500 font-medium">
-                    <MapPin className="w-3.5 h-3.5 text-[#B89758]" />
-                    <span>{cmp.location}</span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{cmp.description}</p>
-                </div>
-              </div>
-
-              <div className="px-5 pb-5 pt-2 border-t border-slate-100 text-[11px] text-[#8B0000] font-bold">
-                {cmp.achievements || `ANO: ${cmp.anoIncharge}`}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. HERITAGE & STRENGTH STATS */}
+      {/* 5. HERITAGE & STRENGTH STATS */}
       <section className="bg-[#0C1E36] text-white rounded-3xl p-8 md:p-12 space-y-8 border-2 border-[#B89758]/50 shadow-xl relative overflow-hidden">
         <div className="absolute right-4 bottom-4 opacity-10 pointer-events-none">
           <NCCLogo size="xl" />
@@ -415,7 +559,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 7. OFFICIAL NOTICES & BULLETINS */}
+      {/* 6. OFFICIAL NOTICES & BULLETINS */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm">
         <div className="flex justify-between items-center border-b border-slate-200 pb-4">
           <div className="flex items-center space-x-2">
@@ -450,7 +594,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 8. ARCHIVAL DIRECTORY NAVIGATION */}
+      {/* 7. ARCHIVAL DIRECTORY NAVIGATION */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <button 
           onClick={() => onNavigate('camps')}

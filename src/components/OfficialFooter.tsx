@@ -48,7 +48,9 @@ export const OfficialFooter: React.FC = () => {
             </li>
             <li className="flex items-center space-x-2">
               <Phone className="w-4 h-4 text-[#B89758] flex-shrink-0" />
-              <span>{unitConfig.contactPhone}</span>
+              <a href="tel:+919460394649" className="hover:text-[#FFD700] font-bold font-mono">
+                +91 9460394649
+              </a>
             </li>
             <li className="text-slate-300 pt-1 text-[11px] border-t border-slate-700/60">
               <strong className="text-white">ANO Incharge:</strong> {unitConfig.anoName}

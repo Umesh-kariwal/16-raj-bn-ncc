@@ -22,7 +22,7 @@ export const INITIAL_UNIT_CONFIG: SchoolUnitConfig = {
   anoName: 'Capt. Institutional ANO Incharge',
   motto: 'Unity and Discipline (एकता और अनुशासन)',
   contactEmail: 'gecbarmer.ncc@gmail.com',
-  contactPhone: '+91-2982-XXXXXX',
+  contactPhone: '+91 9460394649',
   address: 'Barmer, Rajasthan, India',
   logoUrl: '/favicon.svg'
 };
