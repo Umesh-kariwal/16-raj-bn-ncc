@@ -2,6 +2,7 @@ import React from 'react';
 import { 
   Home, 
   Info, 
+  Shield,
   Users, 
   CheckSquare, 
   Tent, 
